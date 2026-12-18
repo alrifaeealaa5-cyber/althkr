@@ -264,7 +264,13 @@
 
     .btn-rose {
       background: linear-gradient(135deg, var(--rose-main), var(--rose-dark));
-      box-shadow: 0 6px 16px rgba(156, 82, 97, 0.22);
+      box-shadow: 0 6px 16px rgba(156, 82, 97, 0.24);
+    }
+
+    .btn-full-span {
+      grid-column: 1 / -1;
+      padding: 13px 18px;
+      font-size: 0.98rem;
     }
 
     .btn-teal:active, .btn-gold:active, .btn-rose:active { transform: scale(0.96); }
@@ -1077,10 +1083,11 @@
         </div>
       </div>
 
-      <!-- أزرار إرسال الإنجاز للمعلمة (تعمل على الموبايل) -->
+      <!-- أزرار إرسال الإنجاز للمعلمة -->
       <div class="teacher-share-strip">
-        <button type="button" id="openCardModalBtn" class="btn-gold">🖼️ تحميل بطاقة إنجاز للمعلمة</button>
-        <button type="button" id="copyTeacherMsgBtn" class="btn-teal">📋 نسخ رسالة إنجاز للمعلمة</button>
+        <button type="button" id="sendToSheetBtn" class="btn-rose btn-full-span">📊 إرسال إنجازي لجدول المعلمة</button>
+        <button type="button" id="openCardModalBtn" class="btn-gold">🖼️ تحميل بطاقة إنجاز</button>
+        <button type="button" id="copyTeacherMsgBtn" class="btn-teal">📋 نسخ رسالة للمعلمة</button>
       </div>
     </section>
 
@@ -1181,7 +1188,7 @@
     <p class="footer-note">تُحفظ بياناتكِ تلقائياً على هاتفكِ • جامع الكزبري (القرآن حياة)</p>
   </main>
 
-  <!-- نافذة بطاقة الإنجاز المصورة (تعمل على الموبايل) -->
+  <!-- نافذة بطاقة الإنجاز المصورة -->
   <div id="cardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
     <div class="modal-box">
       <h3 id="cardModalTitle">🌟 بطاقة إنجازكِ جاهزة للمعلمة</h3>
@@ -1196,7 +1203,7 @@
     </div>
   </div>
 
-  <!-- نافذة معاينة ونسخ رسالة المعلمة (احتياطي مضمون للموبايل) -->
+  <!-- نافذة معاينة ونسخ رسالة المعلمة -->
   <div id="msgModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="msgModalTitle">
     <div class="modal-box">
       <h3 id="msgModalTitle">📋 رسالة الإنجاز للمعلمة</h3>
@@ -1227,6 +1234,18 @@
   <script>
     (function () {
       const STORAGE_KEY = 'kazbari_ramadan_deep_60days_v2';
+      const LEGACY_STORAGE_KEY = 'kazbari_ramadan_60days_v1';
+
+      // إعدادات نموذج جوجل لمتابعة المعلمة
+      const GOOGLE_FORM_CONFIG = {
+        baseUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSemexJCIo2bTf6jLIFsdhXWACmPiEakIkcCaqcc6P_oruEpXQ/viewform?usp=pp_url',
+        entries: {
+          name: 'entry.267485995',
+          total: 'entry.1674320699',
+          days: 'entry.1417792216',
+          current: 'entry.858775210'
+        }
+      };
 
       const BASE_ADHKAAR = [
         { phrase: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', baseTarget: 70 },
@@ -1311,7 +1330,7 @@
         { title: 'ليالي الاستقبال (١): عطشُ الأرض للغيث', whisper: 'ها قد لاحت بشائر رمضان في الأفق! كوني كالأرض الطيبة التي حُرثت وتهيّأت، ولم يبقَ إلا أن تنهمر عليها سحائب المغفرة والعتق من النار.', deed: 'أدخلي الفرح على قلب محتاجٍ أو جارٍ بصدقةٍ خفية أو هديةٍ رمضانية لطيفة.' },
         { title: 'ليالي الاستقبال (٢): نيةٌ تسبقُ العمل', whisper: 'انوي من الآن خيراً كثيراً في رمضان: نيةَ ختم القرآن، ونيةَ حفظ اللسان، ونيةَ قيام الليل، ونيةَ برّ الوالدين؛ فمن صدقت نيته أعانه الله وبارك له في وقته.', deed: 'سجّلي ٣ نوايا رمضانية كبيرة في مفكرتكِ واسألي الله الإعانة على تحقيقها.' },
         { title: 'ليالي الاستقبال (٣): وداعُ الغفلة', whisper: 'غداً نُتمّ رحلة الستين يوماً! انظري إلى نفسكِ بفخرٍ متواضع وشكرٍ لله؛ لقد اخترتِ طريق النور حين انشغل كثيرون، وربكِ الشكور لا يُضيع مثقال ذرةٍ من سعيكِ.', deed: 'جدّدي التوبة النصوح قبل النوم، واغسلي قلبكِ بـ ١٠٠ استغفارة صافية.' },
-        { title: 'اليوم ٦٠: قلبٌ سليم على أعتاب رمضان 🌙', whisper: 'هنيئاً لكِ يا نجمة الذاكرات! أتممتِ ستين يوماً من حرث القلب وسقايته بالذكر. لقد أصبحتِ اليوم بفضل الله جاهزةً لاستقبال رمضان بقلبٍ سليمٍ منير؛ انطلقي إلى شهر القرآن، وليكن «القرآن حياة» لروحكِ ما حييتِ!', deed: 'اسجدي لله سجدة شكرٍ طويلة على تمام الرحلة، وأرسلي بطاقة إنجازكِ لمعلمتكِ لتفرح بكِ!' }
+        { title: 'اليوم ٦٠: قلبٌ سليم على أعتاب رمضان 🌙', whisper: 'هنيئاً لكِ يا نجمة الذاكرات! أتممتِ ستين يوماً من حرث القلب وسقايته بالذكر. لقد أصبحتِ اليوم بفضل الله جاهزةً لاستقبال رمضان بقلبٍ سليمٍ منير؛ انطلقي إلى شهر القرآن، وليكن «القرآن حياة» لروحكِ ما حييتِ!', deed: 'اسجدي لله سجدة شكرٍ طويلة على تمام الرحلة، وأرسلي إنجازكِ لمعلمتكِ لتفرح بكِ!' }
       ];
 
       const DAYS_DATA = DAY_THEMES.map((item, idx) => {
@@ -1366,7 +1385,10 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          let raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          }
           if (!raw) return defaultState();
           return { ...defaultState(), ...JSON.parse(raw) };
         } catch (e) {
@@ -1403,6 +1425,7 @@
       const completedDaysNum = document.getElementById('completedDaysNum');
       const completedWeeksNum = document.getElementById('completedWeeksNum');
 
+      const sendToSheetBtn = document.getElementById('sendToSheetBtn');
       const openCardModalBtn = document.getElementById('openCardModalBtn');
       const copyTeacherMsgBtn = document.getElementById('copyTeacherMsgBtn');
 
@@ -1529,7 +1552,7 @@
         toastText.textContent = msg;
         toast.classList.add('show');
         clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => toast.classList.remove('show'), 3800);
+        toastTimeout = setTimeout(() => toast.classList.remove('show'), 4200);
       }
 
       function spawnSpark(x, y, text) {
@@ -1643,6 +1666,39 @@
       }
 
       // -------------------------------------------------------------
+      // 0. الإرسال المباشر إلى نموذج جوجل (جدول متابعة المعلمة)
+      // -------------------------------------------------------------
+      sendToSheetBtn.addEventListener('click', () => {
+        if (!state.studentName || !state.studentName.trim()) {
+          studentWelcomeBar.classList.add('hidden');
+          studentForm.classList.remove('hidden');
+          studentNameField.focus();
+          studentForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('فضلاً اكتبي اسمكِ واحفظيه أولاً قبل إرسال إنجازكِ للمعلمة 🌷', '✍️');
+          return;
+        }
+
+        const total = getTotalDhikr();
+        const doneDays = getCompletedDaysCount();
+        const currentDayText = `اليوم ${state.activeDay}`;
+
+        const params = new URLSearchParams();
+        params.set(GOOGLE_FORM_CONFIG.entries.name, state.studentName.trim());
+        params.set(GOOGLE_FORM_CONFIG.entries.total, String(total));
+        params.set(GOOGLE_FORM_CONFIG.entries.days, String(doneDays));
+        params.set(GOOGLE_FORM_CONFIG.entries.current, currentDayText);
+
+        const prefilledUrl = `${GOOGLE_FORM_CONFIG.baseUrl}&${params.toString()}`;
+        playChime(true);
+        showToast('تم فتح النموذج ببياناتكِ جاهزة! اضغطي فقط على «إرسال» في الأسفل ✅', '📊');
+
+        const win = window.open(prefilledUrl, '_blank', 'noopener');
+        if (!win) {
+          window.location.href = prefilledUrl;
+        }
+      });
+
+      // -------------------------------------------------------------
       // 1. بناء رسالة نصية أنيقة للمعلمة + نسخ مضمون على الموبايل
       // -------------------------------------------------------------
       function buildTeacherMessage() {
@@ -1673,14 +1729,12 @@
       }
 
       async function reliableCopyText(text) {
-        // 1) المحاولة الحديثة عبر Clipboard API
         if (navigator.clipboard && window.isSecureContext) {
           try {
             await navigator.clipboard.writeText(text);
             return true;
           } catch (e) {}
         }
-        // 2) آلية احتياطية مضمونة تعمل على الموبايل والملفات المحلية file://
         try {
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -1713,13 +1767,7 @@
           playChime(true);
           showToast('تم نسخ رسالة الإنجاز! الصقيها الآن وأرسليها لمعلمتكِ 📋✨', '✅');
         }
-        // نفتح النافذة أيضاً لو أحبّت مراجعة الرسالة أو مشاركتها مباشرة على الموبايل
-        if (!copied) {
-          msgModal.classList.add('open');
-        } else {
-          // خيار سريع لعرض الرسالة إن أرادت المشاركة المباشرة
-          msgModal.classList.add('open');
-        }
+        msgModal.classList.add('open');
       });
 
       copyFromModalBtn.addEventListener('click', async () => {
@@ -1779,7 +1827,6 @@
 
       function drawVectorEmblemOnCanvas(ctx, cx, cy, radius) {
         ctx.save();
-        // دائرة خلفية
         ctx.beginPath();
         ctx.arc(cx, cy, radius, 0, Math.PI * 2);
         ctx.fillStyle = '#ffffff';
@@ -1794,7 +1841,6 @@
         ctx.strokeStyle = 'rgba(27, 107, 99, 0.35)';
         ctx.stroke();
 
-        // قبة بسيطة
         ctx.beginPath();
         ctx.moveTo(cx, cy - radius * 0.56);
         ctx.bezierCurveTo(cx - 10, cy - radius * 0.3, cx - radius * 0.45, cy - radius * 0.2, cx - radius * 0.45, cy + 4);
@@ -1804,14 +1850,12 @@
         ctx.strokeStyle = '#1b6b63';
         ctx.stroke();
 
-        // نص القرآن حياة
         ctx.direction = 'rtl';
         ctx.textAlign = 'center';
         ctx.fillStyle = '#b9832c';
         ctx.font = '700 28px Amiri, Tajawal, serif';
         ctx.fillText('القرآن حياة', cx, cy + 16);
 
-        // خط المصحف
         ctx.beginPath();
         ctx.moveTo(cx - 42, cy + 26);
         ctx.lineTo(cx, cy + 44);
@@ -1820,7 +1864,6 @@
         ctx.strokeStyle = '#1b6b63';
         ctx.stroke();
 
-        // نص جامع الكزبري
         ctx.fillStyle = '#134e48';
         ctx.font = '700 22px Amiri, Tajawal, serif';
         ctx.fillText('جامع الكزبري', cx, cy + 70);
@@ -1839,7 +1882,6 @@
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        // خلفية عاجية دافئة متدرجة
         const bgGrad = ctx.createLinearGradient(0, 0, W, H);
         bgGrad.addColorStop(0, '#fcf8ef');
         bgGrad.addColorStop(0.5, '#fffdf9');
@@ -1847,13 +1889,11 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
-        // دوائر زخرفية ناعمة في الخلفية
         ctx.fillStyle = 'rgba(198, 146, 58, 0.08)';
         ctx.beginPath(); ctx.arc(100, 120, 180, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = 'rgba(27, 107, 99, 0.07)';
         ctx.beginPath(); ctx.arc(820, 980, 210, 0, Math.PI * 2); ctx.fill();
 
-        // إطار خارجي مزدوج ذهبي وفيروزي
         drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 36);
         ctx.lineWidth = 4;
         ctx.strokeStyle = '#c6923a';
@@ -1864,19 +1904,20 @@
         ctx.strokeStyle = 'rgba(27, 107, 99, 0.35)';
         ctx.stroke();
 
-        // رسم الشعار في الأعلى
         const logoCx = W / 2;
         const logoCy = 158;
         const logoR = 86;
 
         let drewCustomImage = false;
-        if (allowImageLogo && state.customLogoDataUrl) {
+        const logoSource = state.customLogoDataUrl || (!customLogoImg.classList.contains('hidden') ? customLogoImg.src : '');
+        if (allowImageLogo && logoSource) {
           try {
             const img = await new Promise((resolve, reject) => {
               const i = new Image();
+              i.crossOrigin = 'anonymous';
               i.onload = () => resolve(i);
               i.onerror = reject;
-              i.src = state.customLogoDataUrl;
+              i.src = logoSource;
             });
             ctx.save();
             ctx.beginPath();
@@ -1902,7 +1943,6 @@
         ctx.direction = 'rtl';
         ctx.textAlign = 'center';
 
-        // العنوان الرئيسي
         ctx.fillStyle = '#94661c';
         ctx.font = '700 24px Tajawal, sans-serif';
         ctx.fillText('جامع الكزبري • القرآن حياة', W / 2, 286);
@@ -1911,7 +1951,6 @@
         ctx.font = '700 44px Amiri, Tajawal, serif';
         ctx.fillText('بطاقة إنجاز • غيمة رحمة نحو رمضان', W / 2, 346);
 
-        // خط فاصل ذهبي مزخرف
         ctx.beginPath();
         ctx.moveTo(220, 374);
         ctx.lineTo(680, 374);
@@ -1919,7 +1958,6 @@
         ctx.strokeStyle = '#e7c27c';
         ctx.stroke();
 
-        // اسم الطالبة
         const name = state.studentName || 'طالبة جامع الكزبري';
         drawRoundedRect(ctx, 130, 400, W - 260, 96, 22);
         ctx.fillStyle = '#e8f4f2';
@@ -1936,7 +1974,6 @@
         ctx.font = '800 36px Tajawal, sans-serif';
         ctx.fillText(name, W / 2, 478);
 
-        // بطاقات الإحصائيات (3 أعمدة)
         const total = getTotalDhikr();
         const doneDays = getCompletedDaysCount();
         const doneWeeks = getCompletedWeeksCount();
@@ -1972,7 +2009,6 @@
           ctx.fillText(st.label, x + boxW / 2, boxY + 106);
         });
 
-        // شريط مرتبة إشراقة القلب
         drawRoundedRect(ctx, 110, 692, W - 220, 86, 20);
         const rankGrad = ctx.createLinearGradient(110, 692, W - 110, 778);
         rankGrad.addColorStop(0, '#1b6b63');
@@ -1988,7 +2024,6 @@
         ctx.font = '800 30px Tajawal, sans-serif';
         ctx.fillText(rank, W / 2, 762);
 
-        // صندوق الاقتباس المؤثر
         drawRoundedRect(ctx, 84, 810, W - 168, 190, 22);
         ctx.fillStyle = '#fcf5e6';
         ctx.fill();
@@ -2008,7 +2043,6 @@
           ctx.fillText(ln, W / 2, 892 + i * 38);
         });
 
-        // التاريخ والتذييل
         const todayStr = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
         ctx.fillStyle = '#5b6c6a';
         ctx.font = '700 20px Tajawal, sans-serif';
@@ -2031,7 +2065,6 @@
           latestCardBlob = blob;
           achievementPreviewImg.src = dataUrl;
 
-          // التحقق من دعم مشاركة الملفات مباشرة على الموبايل (واتساب/تيليغرام)
           let canShareFile = false;
           if (navigator.canShare && blob) {
             try {
