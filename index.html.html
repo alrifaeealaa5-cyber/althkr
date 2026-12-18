@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>غيمة رحمة | رحلة القلوب النقية إلى رمضان – جامع الكزبري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal-dark: #134e48;
+      --teal-main: #1b6b63;
+      --teal-light: #2b8a80;
+      --teal-soft: #e8f4f2;
+      --gold-dark: #94661c;
+      --gold-main: #c6923a;
+      --gold-light: #e7c27c;
+      --gold-soft: #fcf5e6;
+      --rose-dark: #9c5261;
+      --rose-main: #c97a88;
+      --rose-soft: #fdf1f4;
+      --bg-ivory: #faf6ee;
+      --card-bg: rgba(255, 253, 249, 0.96);
+      --text-dark: #1e2c2b;
+      --text-muted: #5b6c6a;
+      --border-gold: rgba(198, 146, 58, 0.30);
+      --border-teal: rgba(27, 107, 99, 0.16);
+      --shadow-soft: 0 12px 32px rgba(19, 78, 72, 0.08);
+      --shadow-card: 0 5px 18px rgba(19, 78, 72, 0.05);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: var(--bg-ivory);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(198, 146, 58, 0.11) 0%, transparent 38%),
+        radial-gradient(circle at 88% 16%, rgba(27, 107, 99, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(201, 122, 136, 0.10) 0%, transparent 46%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      line-height: 1.68;
+      padding: 14px 12px 48px;
+      overflow-x: hidden;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .app-shell {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* الشريط العلوي */
+    .top-utility {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mosque-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--teal-main);
+      box-shadow: var(--shadow-card);
+    }
+
+    .icon-chip {
+      background: var(--card-bg);
+      border: 1px solid var(--border-teal);
+      color: var(--text-dark);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .icon-chip:active { transform: scale(0.95); }
+
+    /* الترويسة والشعار */
+    .hero-header {
+      text-align: center;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-xl);
+      padding: 22px 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--teal-main), var(--gold-main), var(--teal-main));
+    }
+
+    .logo-frame {
+      width: 122px;
+      height: 122px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 5px;
+      border: 2px solid var(--gold-main);
+      box-shadow: 0 8px 22px rgba(198, 146, 58, 0.22);
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-frame img, .logo-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .logo-upload-hint {
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--teal-main);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1.5px solid #fff;
+    }
+
+    .hero-title {
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: clamp(1.65rem, 4.8vw, 2.2rem);
+      color: var(--teal-dark);
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+
+    .hero-subtitle {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* البطاقات */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-teal);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-gold { border-color: var(--border-gold); }
+
+    /* تعريف الطالبة */
+    .name-setup { text-align: center; }
+    .name-setup label {
+      display: block;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--teal-dark);
+      margin-bottom: 10px;
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 9px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .text-input {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      border: 1.8px solid #d4e3e0;
+      background: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--teal-main);
+      box-shadow: 0 0 0 4px rgba(27, 107, 99, 0.12);
+    }
+
+    .btn-teal, .btn-gold, .btn-rose {
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, var(--teal-main), var(--teal-dark));
+      box-shadow: 0 6px 16px rgba(27, 107, 99, 0.24);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+      box-shadow: 0 6px 16px rgba(198, 146, 58, 0.25);
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, var(--rose-main), var(--rose-dark));
+      box-shadow: 0 6px 16px rgba(156, 82, 97, 0.22);
+    }
+
+    .btn-teal:active, .btn-gold:active, .btn-rose:active { transform: scale(0.96); }
+
+    .btn-soft {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .student-welcome-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .student-welcome-bar h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 2px;
+    }
+
+    .student-welcome-bar p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    /* لوحة إشراقة القلب + أزرار المشاركة مع المعلمة */
+    .heart-dashboard {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .heart-status-box {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .heart-orb {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      background: radial-gradient(circle, #fffaf0 0%, var(--rose-soft) 65%, var(--teal-soft) 100%);
+      border: 1.5px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(198, 146, 58, 0.16);
+    }
+
+    .heart-orb.pulse { animation: heartPulse 0.6s ease; }
+
+    .rank-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+
+    .rank-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background: #e9efee;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal-main), var(--gold-main));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-box {
+      background: #fff;
+      border: 1px solid var(--border-teal);
+      border-radius: var(--radius-md);
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .kpi-num {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .kpi-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* شريط إرسال الإنجاز للمعلمة */
+    .teacher-share-strip {
+      border-top: 1px dashed var(--border-gold);
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* خريطة الشهرين */
+    .journey-nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .journey-nav-title {
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .month-tabs {
+      display: inline-flex;
+      background: #eef4f3;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    .month-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .month-tab.active {
+      background: var(--teal-main);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(27, 107, 99, 0.22);
+    }
+
+    .days-scroller {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 2px 10px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-main) #eef4f3;
+    }
+
+    .day-pill {
+      min-width: 56px;
+      padding: 8px 6px;
+      border-radius: 14px;
+      border: 1.5px solid #e1ecea;
+      background: #fff;
+      text-align: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .day-pill .d-word {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .day-pill .d-num {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .day-pill.completed {
+      background: var(--teal-soft);
+      border-color: var(--teal-main);
+    }
+
+    .day-pill.completed::after {
+      content: "✓";
+      position: absolute;
+      top: -6px;
+      left: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--teal-main);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .day-pill.active {
+      background: linear-gradient(145deg, var(--teal-main), var(--teal-dark));
+      border-color: var(--gold-main);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(27, 107, 99, 0.25);
+    }
+
+    .day-pill.active .d-word,
+    .day-pill.active .d-num { color: #fff; }
+
+    /* بطاقة المهمة اليومية */
+    .daily-mission-card {
+      border: 1.5px solid var(--border-gold);
+      background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+    }
+
+    .mission-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .phase-badge {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .day-nav-arrows { display: flex; gap: 6px; }
+
+    .arrow-btn {
+      background: #fff;
+      border: 1px solid var(--border-teal);
+      color: var(--teal-dark);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .arrow-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .mission-day-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 12px;
+    }
+
+    /* الهمسة القلبية */
+    .heart-whisper-box {
+      background: linear-gradient(135deg, var(--rose-soft) 0%, var(--gold-soft) 100%);
+      border-right: 4px solid var(--gold-main);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .whisper-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--rose-dark);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .whisper-text {
+      font-size: 1rem;
+      color: #35272c;
+      font-weight: 500;
+      line-height: 1.82;
+    }
+
+    /* صندوق الذكر والتسبيح */
+    .dhikr-focus-box {
+      background: var(--teal-soft);
+      border: 1.5px solid rgba(27, 107, 99, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .dhikr-target-pill {
+      display: inline-block;
+      background: #fff;
+      color: var(--teal-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border-teal);
+    }
+
+    .dhikr-arabic-phrase {
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: clamp(1.38rem, 4.4vw, 1.82rem);
+      font-weight: 700;
+      color: var(--teal-dark);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .daily-progress-wrap {
+      max-width: 440px;
+      margin: 0 auto 14px;
+    }
+
+    .daily-progress-numbers {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 5px;
+    }
+
+    .tasbih-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .btn-tasbih-main {
+      background: linear-gradient(135deg, var(--teal-main), var(--teal-dark));
+      color: #fff;
+      border: 2px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-family: inherit;
+      font-size: 1.04rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(19, 78, 72, 0.26);
+    }
+
+    .btn-tasbih-main:active { transform: scale(0.95); }
+
+    .btn-tasbih-step {
+      background: #fff;
+      color: var(--teal-dark);
+      border: 1.5px solid var(--teal-main);
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-tasbih-step:active { transform: scale(0.95); }
+
+    .manual-entry-box {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      max-width: 460px;
+      margin: 0 auto;
+      border: 1px dashed var(--teal-main);
+    }
+
+    .manual-entry-box label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+
+    .manual-row { display: flex; gap: 8px; }
+
+    .manual-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbdcd9;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    /* خطوة تطهير القلب */
+    .heart-deed-box {
+      background: #fff;
+      border: 1.5px solid var(--border-teal);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .deed-info h4 {
+      font-size: 0.87rem;
+      font-weight: 800;
+      color: var(--rose-dark);
+      margin-bottom: 3px;
+    }
+
+    .deed-info p {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .deed-check-btn {
+      border: 1.5px solid var(--teal-main);
+      background: #fff;
+      color: var(--teal-dark);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .deed-check-btn.done {
+      background: var(--teal-main);
+      color: #fff;
+    }
+
+    /* المهمة الأسبوعية */
+    .weekly-card {
+      background: linear-gradient(135deg, #fffdf7 0%, var(--gold-soft) 100%);
+      border: 1.5px solid var(--border-gold);
+    }
+
+    .weekly-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .weekly-badge {
+      background: var(--gold-main);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .weekly-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    .weekly-desc {
+      font-size: 0.93rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+
+    .weekly-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .weekly-progress-wrap { flex: 1; min-width: 200px; }
+
+    /* التذييل */
+    .bottom-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-outline-danger {
+      background: #fff;
+      color: #b84a5a;
+      border: 1px solid #ecc6cc;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* الإشعارات والنوافذ المنبثقة */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -140%);
+      background: #fffdf9;
+      border: 2px solid var(--gold-main);
+      color: var(--teal-dark);
+      padding: 13px 18px;
+      border-radius: 18px;
+      box-shadow: 0 14px 32px rgba(19, 78, 72, 0.22);
+      z-index: 1200;
+      max-width: 92vw;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    }
+
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    .floating-spark {
+      position: fixed;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--gold-dark);
+      pointer-events: none;
+      z-index: 950;
+      animation: floatSpark 0.8s ease-out forwards;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 42, 39, 0.54);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-box {
+      background: #fffdf9;
+      border-radius: var(--radius-xl);
+      max-width: 440px;
+      width: 100%;
+      padding: 20px 18px;
+      text-align: center;
+      border: 1.5px solid var(--border-gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-box h3 {
+      font-size: 1.15rem;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .preview-card-img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 16px;
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 10px 26px rgba(19, 78, 72, 0.16);
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    .mobile-save-tip {
+      font-size: 0.78rem;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .teacher-msg-box {
+      width: 100%;
+      min-height: 155px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-teal);
+      background: #fff;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      line-height: 1.7;
+      resize: none;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes heartPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes floatSpark {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -46px) scale(1.25); }
+    }
+
+    @media (max-width: 720px) {
+      .heart-dashboard { grid-template-columns: 1fr; }
+      .teacher-share-strip { grid-template-columns: 1fr; }
+      .inline-form, .manual-row { flex-direction: column; }
+      .card { padding: 15px; }
+      .month-tabs { width: 100%; justify-content: space-between; }
+      .month-tab { flex: 1; text-align: center; font-size: 0.76rem; padding: 6px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastIcon">✨</span>
+    <span id="toastText"></span>
+  </div>
+
+  <main class="app-shell">
+    <!-- الشريط العلوي -->
+    <div class="top-utility">
+      <div class="mosque-pill">🕌 جامع الكزبري • القرآن حياة</div>
+      <button type="button" id="soundBtn" class="icon-chip">🔔 الصوت مفعل</button>
+    </div>
+
+    <!-- الترويسة والشعار -->
+    <header class="hero-header">
+      <div class="logo-frame" id="logoTrigger" title="اضغطي لاختيار أو تثبيت صورة الشعار">
+        <img id="customLogoImg" class="hidden" alt="شعار جامع الكزبري - القرآن حياة" />
+        <svg id="defaultKazbariSvg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-label="شعار جامع الكزبري">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#dfb15b" />
+              <stop offset="50%" stop-color="#b9832c" />
+              <stop offset="100%" stop-color="#e3ba6c" />
+            </linearGradient>
+            <linearGradient id="tealGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#227a71" />
+              <stop offset="100%" stop-color="#134e48" />
+            </linearGradient>
+          </defs>
+          <circle cx="120" cy="120" r="111" fill="#fffdf9" stroke="url(#goldGrad)" stroke-width="5" stroke-dasharray="6 3" />
+          <circle cx="120" cy="120" r="102" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+          <circle cx="120" cy="120" r="89" fill="#ffffff" stroke="#1b6b63" stroke-width="1.2" stroke-opacity="0.35" />
+          <path d="M120 42 A6 6 0 1 0 120 54 A4.5 4.5 0 1 1 120 42 Z" fill="url(#tealGrad)" />
+          <path d="M120 55 C115 74, 82 82, 82 106 L86 106 C86 85, 117 77, 120 60 C123 77, 154 85, 154 106 L158 106 C158 82, 125 74, 120 55 Z" fill="url(#tealGrad)" />
+          <text x="120" y="116" text-anchor="middle" font-family="'Amiri', serif" font-weight="700" font-size="25" fill="url(#goldGrad)">القرآن حياة</text>
+          <path d="M76 122 L120 144 L164 122 L160 126 L120 148 L80 126 Z" fill="url(#tealGrad)" />
+          <path d="M74 126 L120 150 L166 126 L163 130 L120 154 L77 130 Z" fill="url(#goldGrad)" />
+          <path d="M98 158 L120 146 L142 158" fill="none" stroke="url(#tealGrad)" stroke-width="3" stroke-linecap="round" />
+          <text x="120" y="182" text-anchor="middle" font-family="'Amiri', 'Tajawal', serif" font-weight="700" font-size="20" fill="url(#tealGrad)">جامع الكزبري</text>
+        </svg>
+        <span class="logo-upload-hint">📷 الشعار</span>
+        <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
+      </div>
+      <h1 class="hero-title">غيمة رحمة نحو رمضان</h1>
+      <p class="hero-subtitle">ستون يوماً نَحرثُ فيها القلوب بالذكر، ونسقيها باليقين؛ لنستقبل شهر القرآن بروحٍ مطمئنة وقلبٍ سليم 🌙</p>
+    </header>
+
+    <!-- بطاقة الطالبة -->
+    <section class="card card-gold" aria-label="بيانات الطالبة">
+      <form id="studentForm" class="name-setup">
+        <label for="studentNameField">اكتبي اسمكِ يا غالية لتبدأ رحلة قلبكِ نحو رمضان ✨</label>
+        <div class="inline-form">
+          <input type="text" id="studentNameField" class="text-input" placeholder="مثال: سارة، مريم، آلاء..." maxlength="35" required />
+          <button type="submit" class="btn-teal">ابدئي الرحلة 🌿</button>
+        </div>
+      </form>
+
+      <div id="studentWelcomeBar" class="student-welcome-bar hidden">
+        <div>
+          <h2 id="welcomeHeading"></h2>
+          <p>قلبكِ أمانةٌ غالية؛ اعتني به اليوم بالذكر ليزهر في ليالي رمضان 🤍</p>
+        </div>
+        <button type="button" id="changeNameBtn" class="btn-soft">تعديل الاسم ✎</button>
+      </div>
+    </section>
+
+    <!-- لوحة إشراقة القلب + أزرار المشاركة مع المعلمة -->
+    <section class="card" aria-label="إشراقة القلب والتقدم">
+      <div class="heart-dashboard">
+        <div class="heart-status-box">
+          <div id="heartOrb" class="heart-orb" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+              <path id="heartSvgPath" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#c97a88" />
+            </svg>
+          </div>
+          <div style="flex:1; min-width:0;">
+            <span class="rank-tag" id="rankStageLabel">المرحلة ١ من ٥</span>
+            <div class="rank-title" id="rankNameDisplay">غيمة البداية ☁️</div>
+            <div class="bar-track">
+              <div id="overallProgressFill" class="bar-fill"></div>
+            </div>
+            <div class="bar-caption" id="rankNextHint">متبقي 300 ذكر للارتقاء</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-num" id="totalDhikrNum">0</div>
+            <div class="kpi-label">مجموع الأذكار</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num" id="completedDaysNum">0 / 60</div>
+            <div class="kpi-label">الأيام المنجزة</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num" id="completedWeeksNum">0 / 9</div>
+            <div class="kpi-label">الأسابيع المنجزة</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- أزرار إرسال الإنجاز للمعلمة (تعمل على الموبايل) -->
+      <div class="teacher-share-strip">
+        <button type="button" id="openCardModalBtn" class="btn-gold">🖼️ تحميل بطاقة إنجاز للمعلمة</button>
+        <button type="button" id="copyTeacherMsgBtn" class="btn-teal">📋 نسخ رسالة إنجاز للمعلمة</button>
+      </div>
+    </section>
+
+    <!-- خريطة الستين يوماً -->
+    <section class="card" aria-label="خريطة الشهرين">
+      <div class="journey-nav-header">
+        <div class="journey-nav-title">📅 محطات الستين يوماً إلى رمضان</div>
+        <div class="month-tabs" role="tablist">
+          <button type="button" class="month-tab active" data-month="1">الشهر الأول: التخلية (١–٣٠)</button>
+          <button type="button" class="month-tab" data-month="2">الشهر الثاني: التحلية (٣١–٦٠)</button>
+        </div>
+      </div>
+      <div id="daysScroller" class="days-scroller"></div>
+    </section>
+
+    <!-- بطاقة المهمة اليومية والهمسة القلبية -->
+    <section class="card daily-mission-card" aria-label="المهمة اليومية">
+      <div class="mission-meta-row">
+        <span class="phase-badge" id="dayPhaseBadge">الشهر الأول • الأسبوع ١ • اليوم ١</span>
+        <div class="day-nav-arrows">
+          <button type="button" id="prevDayBtn" class="arrow-btn">→ السابق</button>
+          <button type="button" id="nextDayBtn" class="arrow-btn">التالي ←</button>
+        </div>
+      </div>
+
+      <h3 class="mission-day-title" id="missionTitle"></h3>
+
+      <div class="heart-whisper-box">
+        <div class="whisper-label">💌 همسة عميقة لقلبكِ قبل رمضان</div>
+        <p class="whisper-text" id="heartWhisperText"></p>
+      </div>
+
+      <div class="dhikr-focus-box">
+        <span class="dhikr-target-pill" id="dailyTargetBadge">ورد اليوم: 70 مرة</span>
+        <div class="dhikr-arabic-phrase" id="dailyDhikrPhrase"></div>
+
+        <div class="daily-progress-wrap">
+          <div class="daily-progress-numbers">
+            <span id="dailyCountText">المُنجز اليوم: 0</span>
+            <span id="dailyPercentText">0%</span>
+          </div>
+          <div class="bar-track" style="background:#d6e9e6;">
+            <div id="dailyProgressFill" class="bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="tasbih-controls">
+          <button type="button" class="btn-tasbih-main" id="tapOneBtn">✨ سبّحي (+1)</button>
+          <button type="button" class="btn-tasbih-step" data-add="10">+10</button>
+          <button type="button" class="btn-tasbih-step" data-add="33">+33</button>
+        </div>
+
+        <form id="manualCountForm" class="manual-entry-box">
+          <label for="manualCountInput">أو أدخلي كمية الذكر التي أتممتِها الآن (بالمسبحة أو بعد الصلاة):</label>
+          <div class="manual-row">
+            <input type="number" id="manualCountInput" inputmode="numeric" min="1" max="50000" placeholder="مثلاً: 50 أو 100" required />
+            <button type="submit" class="btn-gold">إضافة لرصيدي +</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="heart-deed-box">
+        <div class="deed-info">
+          <h4>🌿 مهمة تطهير القلب لهذا اليوم:</h4>
+          <p id="dailyDeedText"></p>
+        </div>
+        <button type="button" id="toggleDeedBtn" class="deed-check-btn">أتممتُ المهمة 🤍</button>
+      </div>
+    </section>
+
+    <!-- بطاقة المهمة الأسبوعية -->
+    <section class="card weekly-card" aria-label="المهمة الأسبوعية">
+      <div class="weekly-header">
+        <span class="weekly-badge" id="weeklyBadgeLabel">🌟 مهمة الأسبوع ١</span>
+        <span style="font-size:0.82rem; font-weight:700; color:var(--gold-dark);" id="weeklyRangeLabel"></span>
+      </div>
+      <h3 class="weekly-title" id="weeklyTitle"></h3>
+      <p class="weekly-desc" id="weeklyDesc"></p>
+
+      <div class="weekly-footer">
+        <div class="weekly-progress-wrap">
+          <div class="daily-progress-numbers">
+            <span id="weeklyProgressLabel">حصيلة الأسبوع: 0</span>
+            <span id="weeklyPercentLabel">0%</span>
+          </div>
+          <div class="bar-track" style="background:#efe2c6;">
+            <div id="weeklyProgressFill" class="bar-fill" style="background:linear-gradient(90deg, var(--gold-main), var(--teal-main));"></div>
+          </div>
+        </div>
+        <button type="button" id="toggleWeeklyBtn" class="deed-check-btn">تأكيد إنجاز الأسبوع 🏅</button>
+      </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="bottom-bar">
+      <button type="button" id="openResetBtn" class="btn-outline-danger">🔄 تصفير السجل والبدء من جديد</button>
+    </footer>
+    <p class="footer-note">تُحفظ بياناتكِ تلقائياً على هاتفكِ • جامع الكزبري (القرآن حياة)</p>
+  </main>
+
+  <!-- نافذة بطاقة الإنجاز المصورة (تعمل على الموبايل) -->
+  <div id="cardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <div class="modal-box">
+      <h3 id="cardModalTitle">🌟 بطاقة إنجازكِ جاهزة للمعلمة</h3>
+      <p>أحسنتِ يا بطلة! يمكنكِ تحميل الصورة أو مشاركتها مباشرة مع معلمتكِ.</p>
+      <img id="achievementPreviewImg" class="preview-card-img" alt="بطاقة الإنجاز" />
+      <div class="mobile-save-tip">💡 على الهاتف: اضغطي «تحميل» أو «مشاركة»، أو اضغطي مطوّلاً على الصورة لحفظها في الاستوديو.</div>
+      <div class="modal-btns">
+        <button type="button" id="downloadCardBtn" class="btn-teal">⬇️ تحميل بطاقة الإنجاز (PNG)</button>
+        <button type="button" id="nativeShareCardBtn" class="btn-gold hidden">📤 مشاركة البطاقة مباشرة (واتساب / تيليغرام)</button>
+        <button type="button" id="closeCardModalBtn" class="btn-soft">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة معاينة ونسخ رسالة المعلمة (احتياطي مضمون للموبايل) -->
+  <div id="msgModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="msgModalTitle">
+    <div class="modal-box">
+      <h3 id="msgModalTitle">📋 رسالة الإنجاز للمعلمة</h3>
+      <p>يمكنكِ نسخ الرسالة بضغطة زر ولصقها مباشرة في محادثة معلمتكِ.</p>
+      <textarea id="teacherMsgTextarea" class="teacher-msg-box" readonly></textarea>
+      <div class="modal-btns">
+        <button type="button" id="copyFromModalBtn" class="btn-teal">📋 نسخ الرسالة الآن</button>
+        <button type="button" id="nativeShareTextBtn" class="btn-gold hidden">📤 إرسال مباشر عبر تطبيقات الهاتف</button>
+        <button type="button" id="closeMsgModalBtn" class="btn-soft">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد التصفير -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="font-size:2.2rem; margin-bottom:6px;">🌙</div>
+      <h3>تأكيد تصفير السجل</h3>
+      <p>هل أنتِ متأكدة من تصفير عدادات الأذكار والأيام المنجزة؟ لا يمكن التراجع بعد الحذف.</p>
+      <div class="modal-btns">
+        <button type="button" id="resetCountsOnlyBtn" class="btn-teal">تصفير العدادات مع إبقاء اسمي</button>
+        <button type="button" id="resetEverythingBtn" class="btn-outline-danger">إعادة ضبط كاملة التطبيق</button>
+        <button type="button" id="closeResetModalBtn" class="btn-soft">إلغاء والعودة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kazbari_ramadan_deep_60days_v2';
+
+      const BASE_ADHKAAR = [
+        { phrase: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ', baseTarget: 70 },
+        { phrase: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ', baseTarget: 70 },
+        { phrase: 'اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ', baseTarget: 100 },
+        { phrase: 'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ', baseTarget: 70 },
+        { phrase: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ', baseTarget: 80 },
+        { phrase: 'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ', baseTarget: 100 },
+        { phrase: 'رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ', baseTarget: 80 },
+        { phrase: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ', baseTarget: 60 },
+        { phrase: 'اللَّهُمَّ طَهِّرْ قَلْبِي مِنَ النِّفَاقِ، وَعَمَلِي مِنَ الرِّيَاءِ، وَلِسَانِي مِنَ الْكَذِبِ', baseTarget: 50 },
+        { phrase: 'حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ', baseTarget: 70 }
+      ];
+
+      // 60 همسة ومهمة عميقة تلامس قلوب الطالبات اليافعات (30 للتخلية + 30 للتحلية)
+      const DAY_THEMES = [
+        // ===== الشهر الأول: التخلية وحرث أرض القلب (1 - 30) =====
+        { title: 'أول غيمة رحمة', whisper: 'لا تنتظري ليلة الأول من رمضان ليتغير قلبكِ فجأة؛ القلوب كالأرض، تحتاج أن تُحرث وتُسقى قبل الموسم. هذه الخطوة الصغيرة اليوم هي أول غيمة رحمة تظلّ قلبكِ.', deed: 'اكتبي في ورقة صغيرة نية واحدة صادقة تودّين أن يُصلح الله بها قلبكِ قبل رمضان، وضعيها داخل مصحفكِ.' },
+        { title: 'بين الضجيج والصوت الهادئ', whisper: 'كم من يومٍ يمضي ونحن نُشبع أعيننا بالشاشات، بينما تجوع أرواحنا للحظة صدقٍ مع الله! امنحي قلبكِ اليوم هدنةً من صخب العالم، ليسمع همس السماء.', deed: 'ضعي هاتفكِ بعيداً لمدة ٤٥ دقيقة كاملة، واقضيها بين الذكر والهدوء التام.' },
+        { title: 'مرايا الروح لا تحتاج تصنّعاً', whisper: 'الناس يرون صوركِ وابتسامتكِ، أما الله فينظر إلى أعماق قلبكِ ويحب صدقكِ مهما كان بسيطاً. لا تتصنّعي الكمال؛ أقبلي عليه بقلبٍ صادق يطلب التطهير.', deed: 'اختلي بنفسكِ ثلاث دقائق بعد صلاة المغرب، وتحدثي مع الله بعفوية عما يثقل صدركِ.' },
+        { title: 'حين يثقل الصدر بالعتاب', whisper: 'لا تدخلي رمضان وأنتِ تحملين في حقيبة قلبكِ خيباتٍ قديمة وعتاباً لا ينتهي. المسامحة ليست ضعفاً، بل هي أن تُفرغي يديكِ من الأشواك لتستطيعي حمل النور.', deed: 'تذكّري شخصاً آلمكِ موقفه يوماً، وقولي بصدق: «اللهم إني عفوتُ عنه ابتغاء وجهك».' },
+        { title: 'الكلمات التي تُنبت ورداً أو شوكاً', whisper: 'في سنّكِ الجميل هذا، قد تُطلق كلمةٌ عابرةٌ ضحكةً عابرة لكنها تجرح قلباً لسنوات. احفظي لسانكِ من الغيبة والسخرية؛ فالقلب النقي لا يخرج منه إلا الطيّب.', deed: 'مرّي بيومكِ كله دون أن تذكري أحداً بسوء أو تنقلي كلاماً عن غائب.' },
+        { title: 'لا بأس إن تعثرتِ ثم قمتِ', whisper: 'لا يغرنّكِ الشيطان حين يهمس لكِ: «فاتكِ الخير ولن تستطيعي التغيير». الله يحب التوّابين الذين كلما سقطوا نهضوا بدمعةٍ واستغفار، ويعودون إليه أصدق مما كانوا.', deed: 'توضئي وضوءاً متقناً وصلي ركعتي توبةٍ هادئتين قبل النوم.' },
+        { title: 'وقفـة أسبوعكِ الأول', whisper: 'انظري خلفكِ إلى سبعة أيامٍ سقيتِ فيها روحكِ؛ قد لا ترين الزهرة قد تفتّحت بعد، لكن الجذور في أعماق قلبكِ بدأت تمتد وتثبت. استمري، فالله يرى جهادكِ الخفي.', deed: 'أهدي والدتكِ عناقاً دافئاً وكلمة شكرٍ غير متوقعة على تعبها لأجلكِ.' },
+
+        { title: 'أنتِ أثمن من أن تُقارني نفسكِ', whisper: 'المقارنات تسرق بهجة العمر وتزرع في القلب حسداً أو انكساراً. ما أعطاه الله لغيركِ لن ينقص من رزقكِ شيئاً؛ ارضي بقسمة ربكِ ترَي جمالكِ الحقيقي.', deed: 'أغلقي أي حسابٍ على مواقع التواصل يجعلكِ تشعرين بالنقص أو عدم الرضا.' },
+        { title: 'الدمعة التي تغسل ما لا تغسله الكلمات', whisper: 'أحياناً نكتم في صدورنا ضيقاً لا نفهم سببه؛ ذلك أن القلب يشتاق لخالقه. ارفعي يديكِ اليوم، فربما كانت دمعةٌ صادقة في الخفاء هي مفتاح انشراحكِ طوال العام.', deed: 'أطيلي السجود في صلاة العشاء واسألي الله أن يرزقكِ لذة القرب منه.' },
+        { title: 'نور العين يبدأ بغضّها', whisper: 'كل مشهدٍ عابرٍ تراه عينكِ يترك أثراً على شاشة قلبكِ. احفظي بصركِ وسمعكِ مما لا يرضي الله، لتبقى صفحة قلبكِ بيضاء نقية حين يزورها القرآن في رمضان.', deed: 'استبدلي وقت التصفح العشوائي اليوم بالاستماع لسورة قصيرة بصوتٍ خاشع تحبينه.' },
+        { title: 'الغضب سحابةٌ عابرة… لا تجعليها عاصفة', whisper: 'عندما يشتد الضغط الدراسي أو يعلو التوتر في البيت، يسهل أن نفقد هدوءنا. الفتاة القوية ليست من ترفع صوتها، بل من تُطفئ جمرة الغضب بذكر الله.', deed: 'إذا استفزّكِ موقفٌ اليوم، اصمتي لعشر ثوانٍ ورددّي «أعوذ بالله من الشيطان الرجيم».' },
+        { title: 'قيمة الذكر حين تكونين وحدكِ', whisper: 'أن تذكري الله في حلقة المسجد أمرٌ جميل، لكن الأجمل منه أن تذكريه في غرفتكِ وحيدةً ولا يراكِ أحدٌ سواه؛ هناك يُولد الإخلاص الحقيقي.', deed: 'خصّصي ١٠ دقائق اليوم للذكر في غرفتكِ بصوتٍ خافت لا يسمعه غير الله.' },
+        { title: 'برّكِ ببيتكِ بابٌ لبركة عمركِ', whisper: 'قد تظنين أن القرب من الله يكون في السجادة فقط، لكن ابتسامتكِ في وجه أبيكِ، وتلبيتكِ لنداء أمكِ دون تذمّر، هما من أسرع الطرق لتطهير القلب ورفع الدرجات.', deed: 'بادري اليوم بقضاء حاجةٍ في المنزل قبل أن يُطلب منكِ ذلك.' },
+        { title: 'أسبوعان من غسل القلب', whisper: 'أربعة عشر يوماً وأنتِ تعاهدين الله كل يوم! ربما لا يشعر من حولكِ بهذا التحول الهادئ، لكن الملائكة تكتب اسمكِ في صفوف الذاكرات. هنيئاً لروحكِ هذا الثبات.', deed: 'تصدّقي اليوم ولو بقطعة حلوى أو مبلغٍ بسيط بنية شكر الله على الثبات.' },
+
+        { title: 'حين تتأخر الإجابة لا يعني أنكِ منسيّة', whisper: 'كم دعوةٍ رفعتِها وبقيتِ تنتظرينها بلهفة! تذكّري أن الله لا يؤخّر عنكِ شيئاً إلا ليصنع لكِ خيراً منه، أو ليسمع صوتكِ وهو يُناجيه. ثقي بتدبيره اللطيف.', deed: 'ادعي الله اليوم بيقين، وأتبعي دعاءكِ بـ«يا رب اختر لي ولا تخيّرني».' },
+        { title: 'لا تتركي صلاتكِ لآخر الوقت', whisper: 'الصلاة هي الموعد اليومي الذي يغسل فيه القلب تعبه خمس مرات. حين تؤخّرينها تتراكم الغفلة، وحين تُقبلين عليها مبكرةً تتسابق إليكِ السكينة.', deed: 'صلي جميع صلوات اليوم خلال أول ربع ساعة من دخول وقتها.' },
+        { title: 'جبر الخواطر عبادة الأنقياء', whisper: 'هناك من يجلس بجواركِ في الصف أو البيت ويخفي خلف هدوئه وجعاً صامتاً. كلمةٌ رقيقةٌ منكِ اليوم قد تكون السبب في أن ينام أحدهم مطمئناً ويدعو لكِ في ظهر الغيب.', deed: 'اكتبي رسالة تقدير صادقة لصديقة أو معلمة أو أخت تُخبرينها فيها بصفةٍ جميلة تحبينها فيها.' },
+        { title: 'الهروب من الفراغ إلى الأنس', whisper: 'الملل والفراغ هما الباب الذي تتسلل منه الأفكار المقلقة والحزن المفاجئ. املئي فراغكِ الصغير بذكرٍ خفيف، فتتحول دقائق الانتظار المملة إلى كنوزٍ في الجنة.', deed: 'استغلي وقت المواصلات أو انتظار الطعام اليوم في إتمام ٥٠ تسبيحة كاملة.' },
+        { title: 'الحياء تاجُكِ الذي لا يصدأ', whisper: 'في زمنٍ يتسابق فيه الجميع للفت الأنظار، يبقى الحياء هو الجمال الأعمق الذي يحفظ للفتاة هيبتها ونقاء قلبها. كوني غاليةً عند الله قبل أن تكوني محبوبةً عند الناس.', deed: 'راجعي اليوم نيتكِ في تفاصيل مظهركِ وكلامكِ، واجعلي رضا الله معياركِ الأول.' },
+        { title: 'التفوّق الحقيقي مع التوكل', whisper: 'إذا أثقلكِ همّ الدراسة والامتحانات، فتذكّري أن العقل يتعب إذا اعتمد على نفسه وحده، أما إذا استعان بـ«لا حول ولا قوة إلا بالله» فُتحت له أبواب الفهم والبركة.', deed: 'قبل بدء المذاكرة اليوم، قولي «لا حول ولا قوة إلا بالله» ١١ مرة بقلبٍ متوكل.' },
+        { title: 'ثلاثة أسابيع من الصدق', whisper: 'ثلاثة أسابيع كاملة وأنتِ تُزيحين عن قلبكِ غبار العادة والغفلة! لقد أثبتّ لنفسكِ أنكِ قادرة على الالتزام حين يمتلئ قلبكِ بالحب لله. لا تتوقفي الآن.', deed: 'حافظي اليوم على أذكار الصباح والمساء كاملة مع قراءة معانيها ببطء.' },
+
+        { title: 'خبيئةٌ لا يعلمها إلا الله', whisper: 'اجعلي بينكِ وبين الله سراً جميلاً لا تشاركين به حتى أقرب صديقاتكِ؛ تسبيحاً في الخفاء أو دعاءً للناس بظهر الغيب. تلك الخبيئة هي التي تنقذ القلب في أيام الفتور.', deed: 'ادعي اليوم لثلاثة أشخاصٍ محتاجين أو مرضى بظهر الغيب دون أن تخبري أحداً.' },
+        { title: 'إياكِ أن تستهيني بالصغائر', whisper: 'النظرة العابرة، والكذبة «البيضاء»، والتهاون بالوقت… كلها نقاطٌ صغيرةٌ لو اجتمعت أطفأت وهج القلب. تطهير القلب قبل رمضان يعني أن ننتبه لتلك التفاصيل الدقيقة.', deed: 'راقبي صدقكِ اليوم بدقة، ولا تُجمّلي أي موقفٍ بكلمةٍ غير دقيقة.' },
+        { title: 'الرحمة بالضعفاء تُليّن القسوة', whisper: 'حين تقسو قلوبنا دون أن نشعر، يكون الدواء هو الرحمة؛ رفقٌ بطفلٍ صغير، أو إطعامُ طيرٍ أو قطة، أو إنصاتٌ لكبيرٍ في السن. ارحمي تُرحمي.', deed: 'ضعي ماءً أو طعاماً للطيور أو القطط، أو ألعبي بلطف مع طفلٍ صغير في العائلة.' },
+        { title: 'الاعتراف بالضعف بداية القوة', whisper: 'ليس مطلوباً منكِ أن تكوني قويةً طوال الوقت؛ ارمي أعباءكِ عند باب الله وقولي له: «يا رب أنا ضعيفة فقوّني، ومشتتة فأصلح قلبي». عند هذا الانكسار تتنزل المعونة.', deed: 'ردّدي دعاء: «يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله» ٣٣ مرة بتدبر.' },
+        { title: 'صِلي من يقطعكِ ليصلكِ الله', whisper: 'ربما هناك قريبةٌ أو جدةٌ تنتظر اتصالاً قصيراً يملأ يومها فرحاً. صلة الرحم ليست واجباً اجتماعياً، بل هي نهرٌ من البركة يُطيل العمر ويشرح الصدر.', deed: 'اتصلي اليوم أو أرسلي رسالة صوتية دافئة لقريبةٍ لم تتواصلي معها منذ مدة.' },
+        { title: 'تدرّبي على الصبر الجميل', whisper: 'رمضان مدرسة الصبر؛ صبرٌ عن الطعام وصبرٌ على الطاعة وصبرٌ عن المعصية. كل مرةٍ تكتمين فيها شكواكِ اليوم وتحتسبينها لله، أنتِ تتدربين على تاج الصائمين.', deed: 'مرّي بيومكِ دون تذمر من الطقس أو الدراسة أو ضغط الواجبات، واستبدلي الشكوى بالحمد.' },
+        { title: 'حلاوة الاستغفار قبل المنام', whisper: 'لا تنامي أبداً وقلبكِ مثقلٌ بأخطاء النهار؛ اغسلي صحيفتكِ قبل أن تغمضي عينيكِ بالاستغفار، لتستيقظي غداً بروحٍ خفيفةٍ كأنها وُلدت من جديد.', deed: 'اقرئي أذكار النوم كاملة واختميها بـ ٥٠ استغفارة وأنتِ على فراشكِ.' },
+        { title: 'وقفة أمانة مع نفسكِ', whisper: 'ها قد أوشك الشهر الأول على التمام! اسألي قلبكِ بلطف: ما العادة التي خفّت في حياتي هذا الشهر؟ وما النور الذي بدأ يشرق في روحي؟ افرحي بكل خطوةٍ مهما صغرت.', deed: 'اكتبي في دفتركِ ثلاثة أمورٍ تحسّنت في قلبكِ خلال هذا الشهر واشكري الله عليها.' },
+        { title: 'ختام شهر التخلية: أرضٌ جاهزةٌ للغيث', whisper: 'مباركٌ لكِ إتمام ثلاثين يوماً من حرث القلب وتنقيته! لقد أزلتِ كثيراً من الأشواك عن تربة روحكِ، وغداً نبدأ معاً شهر التحلية لتزهر فيكِ أنوار الحب والشوق لرمضان.', deed: 'صلي ركعتي شكرٍ لله على تمام الشهر الأول، واسأليه أن يبلغكِ رمضان بقلبٍ سليم.' },
+
+        // ===== الشهر الثاني: التحلية وإشراق الروح قبل رمضان (31 - 60) =====
+        { title: 'بداية شهر التحلية: أن تذكريه حباً لا عادة', whisper: 'في الشهر الأول جاهدتِ نفسكِ لتنظّفي قلبكِ، وفي هذا الشهر نريد أن ينتقل الذكر من لسانكِ إلى نبض قلبكِ؛ أن تذكري الله شوقاً إليه وحباً في قربه، لا مجرد أرقامٍ تُعدّ.', deed: 'اقرئي ورد اليوم ببطءٍ شديد، وتوقفي بعد كل ١٠ مرات لتستشعري معنى الكلمات في قلبكِ.' },
+        { title: 'رسائل الحب إلى الحبيب ﷺ', whisper: 'حين تُصلّين على النبي ﷺ، تخيّلي أن اسمكِ يُعرض عليه الآن فيردّ عليكِ السلام! أي شرفٍ هذا وأي سعادةٍ تملأ قلب الفتاة المؤمنة حين تكون قريبةً من نبيها ﷺ؟', deed: 'أكثري من الصلاة على النبي ﷺ اليوم بنية أن يرزقكِ الله شفاعته ومرافقته في الجنة.' },
+        { title: 'القرآن حياةُ قلبكِ', whisper: 'شعار مسجدكِ «القرآن حياة»، ولن يكون القرآن حياةً إلا حين نقرؤه كرسائلَ شخصيةٍ أرسلها الله إلينا وحدنا. اجعلي من اليوم بداية صداقةٍ عميقةٍ مع مصحفكِ قبل رمضان.', deed: 'اقرئي صفحتين من القرآن بتدبر، واستخرجي منهما آيةً واحدةً شعرتِ أنها تخاطبكِ أنتِ.' },
+        { title: 'أسرارُ الفجر التي لا يعرفها النائمون', whisper: 'في السكون الذي يسبق شروق الشمس، تتنزل بركةٌ عجيبة على القلوب المستيقظة. من ذاقت لذة الفجر قبل رمضان، دخلت رمضان وهي من السابقات إلى القمم.', deed: 'اجلسي في مصلاكِ بعد صلاة الفجر عشر دقائق كاملة تذكرين الله حتى يطمئن قلبكِ.' },
+        { title: 'ما أجمل القلب السليم!', whisper: 'تخيّلي لو أن الله نظر إلى قلبكِ الليلة فلم يجد فيه حقداً على مسلمة، ولا حسداً لصديقة، ولا كبراً على أحد؛ ذلك هو «القلب السليم» الذي هو أغلى ما يُهدى للرحمن.', deed: 'اذكري صديقاتكِ في الحلقة بالاسم وادعي لكل واحدةٍ منهن بالخير والبركة.' },
+        { title: 'شكرُ البلاغ قبل أن يصل', whisper: 'كم من أناسٍ كانوا معنا في رمضان الماضي ولم يُكتب لهم أن يروا هذا العام! إن مجرد اقترابكِ من رمضان وأنتِ في عافيةٍ وسترٍ هو نعمةٌ تستحق سجدة شكرٍ طويلة.', deed: 'احمدي الله بلسانكِ ١٠٠ مرة وأنتِ تستحضرين نعم العافية والأهل والأمان.' },
+        { title: 'إنجاز الأسبوع الخامس: برعمٌ يُزهر', whisper: 'خمسة أسابيع من العطاء الصامت! ألا تشعرين الآن أن لسانكِ صار يسبقكِ إلى التسبيح تلقائياً عند الفرح والضيق؟ تلك علامةٌ أن الذكر بدأ يسكن قلبكِ حقاً.', deed: 'راجعي جزءاً من محفوظكِ القرآني واهدِ ثواب وقتكِ واجتهادكِ لرضا الله.' },
+
+        { title: 'الهدوء الداخلي وسط العواصف', whisper: 'الحياة لن تتوقف عن اختباراتِها، لكن القلب المملوء بذكر الله يشبه قاع البحر العميق؛ مهما هاجت الأمواج على السطح، يبقى العمق هادئاً مطمئناً لا يتزعزع.', deed: 'عندما تشعرين بأي توترٍ اليوم، خذي نفساً عميقاً ورددي «حسبي الله ونعم الوكيل» ٧ مرات.' },
+        { title: 'همسُ السحر لا يُردّ', whisper: 'في الثلث الأخير من الليل ينادي ربنا: «هل من سائلٍ فأعطيه؟». لا تحرمي نفسكِ هذا القرب المدهش؛ ركعتان قصيرتان في سكون الليل تغسلان تعب شهرٍ كامل.', deed: 'اضبطي منبهكِ قبل أذان الفجر بـ ١٥ دقيقة، وصلي ركعتين خفيفتين مع الاستغفار.' },
+        { title: 'الصديقة التي تشدّ يدكِ إلى الجنة', whisper: 'اختاري لمن تُجالسينهم بعناية؛ فهناك صحبةٌ تسرق منكِ وقتكِ ونور قلبكِ، وصحبةٌ تذكّركِ بالله إذا نسيتِ وتعينكِ إذا ذكرتِ. كوني أنتِ تلك الصحبة المباركة.', deed: 'شاركي صديقةً مقربةً همسةً اليوم أو ذكّريها بلطفٍ بفضل الاستعداد لرمضان.' },
+        { title: 'الظنُّ الحسن بالله يصنع المعجزات', whisper: 'لا تقولي «أنا مقصّرة ولن يُقبل مني»؛ بل قولي «يا رب، كرمكِ أوسع من تقصيري». أحسني الظن بربكِ الكريم، فإنه يُعطي العبد على قدر ظنه به.', deed: 'اكتبي في مفكرتكِ ٣ أمنياتٍ كبيرة للدنيا والآخرة وادعي الله بها بيقين تام.' },
+        { title: 'كلمة التوحيد تجدّد الحياة', whisper: '«لا إله إلا الله» ليست حروفاً تُقال، بل هي إعلان حريةٍ لقلبكِ: أن لا يخضع إلا لله، ولا يخاف إلا من الله، ولا ينتظر العوض إلا من الله وحده.', deed: 'ردّدي التهليل اليوم بقلبٍ حاضر، واستشعري أن كل همّ يصغر أمام عظمة الله.' },
+        { title: 'جمالُكِ الحقيقي في أثركِ الطيب', whisper: 'الوجوه الجميلة كثيرة، لكن الروح الهادئة التي تترك في كل مجلسٍ أثراً من السكينة واللطف نادرةٌ لا تُنسى. اجعلي ذكر الله سرّ جاذبيتكِ وأناقة روحكِ.', deed: 'أشيعي البهجة في بيتكِ اليوم؛ ابدئي بالسلام ووزّعي ابتسامةً صادقة على الجميع.' },
+        { title: 'إنجاز الأسبوع السادس: بستانٌ يتفتح', whisper: 'ستة أسابيع وأنتِ على العهد! قلبكِ الآن لم يعد كما كان قبل أربعين يوماً؛ لقد صار أرقّ وأقرب للدمعة الصادقة وأشدّ شوقاً لسماع أذان المغرب في رمضان.', deed: 'اقترحي على أسرتكِ جلسة ذكرٍ أو قراءة قرآن جماعية لمدة ١٠ دقائق مساءً.' },
+
+        { title: 'العلمُ نورٌ للعبادة', whisper: 'عبادةٌ بعلمٍ وفهمٍ أحب إلى الله وأوقع في القلب من عبادةٍ على عجلة. تعلّمي شيئاً جميلاً عن أسرار الصيام وآدابه ليكون صيامكِ القادم صيام الجوارح والقلب معاً.', deed: 'اقرئي حديثاً نبوياً صحيحاً عن فضل الصيام وتأمّلي معانيه لخمس دقائق.' },
+        { title: 'التحرر من إرضاء الجميع', whisper: 'لن تستطيعي أبداً إرضاء كل الناس؛ من سار لإرضاء الخلق تعب وتشتت، ومن سار لإرضاء الله أراح الله قلبه وألقى محبته في قلوب الصالحين. اجعلي الله غايتكِ.', deed: 'افعلي اليوم معروفاً صغيراً دون أن تنتظري عليه شكراً أو ثناءً من أحد.' },
+        { title: 'أثمنُ ما تملكين هو وقتكِ', whisper: 'خلف كل فتاةٍ ناجحةٍ في دينها ودراستها وقتٌ محفوظٌ من الضياع. لم يبقَ على رمضان إلا القليل؛ فرتّبي ساعاتكِ من الآن لتدخلي الشهر وأنتِ سيدةُ وقتكِ.', deed: 'قلّلي وقت استخدامكِ للتطبيقات الترفيهية اليوم إلى النصف، واملئيه بطاعة أو إنجاز.' },
+        { title: 'المستغفرون بالأسحار', whisper: 'أحبّ الله قوماً يرفعون أكفّهم قبل الفجر يقولون «أستغفر الله» حتى مدحهم في كتابه الكريم. ألا تشتاقين أن يذكركِ الله في الملأ الأعلى ضمن هؤلاء؟', deed: 'استغفري الله ٧٠ مرة في وقت السحر أو فور استيقاظكِ لصلاة الفجر.' },
+        { title: 'حين تتحول الطاعة إلى ملاذ', whisper: 'في البداية كنا نُجاهد أنفسنا لنذكر الله، والآن بعد قرابة خمسين يوماً صار الذكر هو الذي يحملنا ويريح قلوبنا! تلك هي حلاوة الإيمان التي لا تُشترى بمال.', deed: 'ضاعفي وردكِ اليومي اليوم ولو بزيادة ٢٠ تسبيحة شكراً لله على نعمة الاستمرار.' },
+        { title: 'دعاءُ المشتاقين للهلال', whisper: 'كان الصالحون يدعون الله أشهراً أن يبلّغهم رمضان، ثم يدعونه أشهراً أن يتقبّله منهم. ارفعي قلبكِ الآن بصدق: «اللهم بلّغنا رمضان لا فاقدين ولا مفقودين».', deed: 'ردّدي «اللهم بلغنا رمضان وأعنّا فيه على الصيام والقيام وغض البصر وحفظ اللسان» في كل سجدة.' },
+        { title: 'إنجاز الأسبوع السابع: قابَ قوسين من الهلال', whisper: 'سبعة أسابيع كاملة من الصبر والصفاء! لم تعد تفصلنا عن نسائم رمضان إلا أيامٌ معدودة. يا لحظّ قلبكِ الذي استعد للضيف الكريم بأجمل حُلّة!', deed: 'نظّفي مصحفكِ ومصلاكِ وعطّري سجادتكِ فرحاً بقرب قدوم شهر القرآن.' },
+
+        { title: 'الحقوقُ التي لا تُنسى', whisper: 'قبل أن تُفتح أبواب الجنة في رمضان، أغلقي أبواب المظالم الصغيرة؛ كتابٌ استعرتِه، أو كلمةٌ قاسيةٌ قلتِها لأختكِ، أو وعدٌ لم توفي به. القلب الحر هو من ردّ الحقوق لأهلها.', deed: 'اعتذري بلطفٍ لمن أخطأتِ في حقه مؤخراً، أو أعيدي أمانةً لصاحبتها.' },
+        { title: 'تعظيمُ الشعائر علامةُ التقوى', whisper: 'رمضان ليس موسماً للمسلسلات أو السهر الفارغ؛ رمضان هو شهرُ ميلادِ روحكِ الجديدة. عاهدي الله من اليوم أن تجعلي هذا الرمضان مختلفاً عن كل ما سبقه.', deed: 'اكتبي خطةً واقعيةً ولطيفةً ليومكِ في رمضان توازن بين دراستكِ ووردكِ القرآني.' },
+        { title: 'صديقةُ القرآن في كل حين', whisper: 'أنتِ ابنة حلقة الذكر والقرآن في جامع الكزبري؛ اجعلي أخلاقكِ ولين كلامكِ وهدوءكِ رسالةً صامتةً تُحبّب الناس في القرآن وأهله.', deed: 'اقرئي سورة الكهف أو خمس صفحاتٍ من القرآن بترتيلٍ هادئ وتدبّر.' },
+        { title: 'يا رب خُذ بيدي إليك', whisper: 'مهما بذلنا من جهدٍ وذكرٍ واستعداد، تبقى الهداية والثبات منحةً خالصةً من الله. افتقري إليه اليوم وقولي: «يا رب لولاكِ ما اهتدينا ولا تصدقنا ولا صلّينا».', deed: 'تضرّعي بالدعاء بين الأذان والإقامة في صلاتين اليوم على الأقل.' },
+        { title: 'خفّة الروح حين يصفو القلب', whisper: 'تأمّلي شعوركِ اليوم! هل تشعرين بتلك الطمأنينة الهادئة التي تملأ صدركِ كلما ذكرتِ الله؟ هذا هو غرسُ يديكِ طوال أسابيع، وما ينتظركِ في رمضان أعظم وأجمل.', deed: 'أكثري من الباقيات الصالحات (سبحان الله والحمد لله ولا إله إلا الله والله أكبر) طوال يومكِ.' },
+        { title: 'ليالي الاستقبال (١): عطشُ الأرض للغيث', whisper: 'ها قد لاحت بشائر رمضان في الأفق! كوني كالأرض الطيبة التي حُرثت وتهيّأت، ولم يبقَ إلا أن تنهمر عليها سحائب المغفرة والعتق من النار.', deed: 'أدخلي الفرح على قلب محتاجٍ أو جارٍ بصدقةٍ خفية أو هديةٍ رمضانية لطيفة.' },
+        { title: 'ليالي الاستقبال (٢): نيةٌ تسبقُ العمل', whisper: 'انوي من الآن خيراً كثيراً في رمضان: نيةَ ختم القرآن، ونيةَ حفظ اللسان، ونيةَ قيام الليل، ونيةَ برّ الوالدين؛ فمن صدقت نيته أعانه الله وبارك له في وقته.', deed: 'سجّلي ٣ نوايا رمضانية كبيرة في مفكرتكِ واسألي الله الإعانة على تحقيقها.' },
+        { title: 'ليالي الاستقبال (٣): وداعُ الغفلة', whisper: 'غداً نُتمّ رحلة الستين يوماً! انظري إلى نفسكِ بفخرٍ متواضع وشكرٍ لله؛ لقد اخترتِ طريق النور حين انشغل كثيرون، وربكِ الشكور لا يُضيع مثقال ذرةٍ من سعيكِ.', deed: 'جدّدي التوبة النصوح قبل النوم، واغسلي قلبكِ بـ ١٠٠ استغفارة صافية.' },
+        { title: 'اليوم ٦٠: قلبٌ سليم على أعتاب رمضان 🌙', whisper: 'هنيئاً لكِ يا نجمة الذاكرات! أتممتِ ستين يوماً من حرث القلب وسقايته بالذكر. لقد أصبحتِ اليوم بفضل الله جاهزةً لاستقبال رمضان بقلبٍ سليمٍ منير؛ انطلقي إلى شهر القرآن، وليكن «القرآن حياة» لروحكِ ما حييتِ!', deed: 'اسجدي لله سجدة شكرٍ طويلة على تمام الرحلة، وأرسلي بطاقة إنجازكِ لمعلمتكِ لتفرح بكِ!' }
+      ];
+
+      const DAYS_DATA = DAY_THEMES.map((item, idx) => {
+        const dayNum = idx + 1;
+        const dhikrTemplate = BASE_ADHKAAR[idx % BASE_ADHKAAR.length];
+        const target = dayNum <= 30 ? dhikrTemplate.baseTarget : dhikrTemplate.baseTarget + 30;
+        const month = dayNum <= 30 ? 1 : 2;
+        const week = Math.ceil(dayNum / 7);
+        return {
+          day: dayNum,
+          month,
+          week,
+          title: `اليوم ${dayNum}: ${item.title}`,
+          whisper: item.whisper,
+          dhikrPhrase: dhikrTemplate.phrase,
+          target,
+          deed: item.deed
+        };
+      });
+
+      const WEEKS_DATA = [
+        { week: 1, range: 'الأيام ١ – ٧', title: 'أسبوع الغيمة الأولى وتجديد النية', desc: 'إتمام ٥٠٠ ذكر خلال الأسبوع، مع وقفة صدقٍ يومية لخمس دقائق بعيداً عن الهاتف لتجديد العهد مع الله.', target: 500 },
+        { week: 2, range: 'الأيام ٨ – ١٤', title: 'أسبوع سلامة الصدر ونقاء اللسان', desc: 'إتمام ٥٥٠ ذكراً، وتصفية القلب من العتاب والمقارنات، مع الحرص التام على ترك الغيبة والكلام الجارح.', target: 550 },
+        { week: 3, range: 'الأيام ١٥ – ٢١', title: 'أسبوع الصلاة المبكرة وجبر الخواطر', desc: 'إتمام ٦٠٠ ذكر، والمبادرة إلى الصلاة في أول وقتها، مع جبر خاطر شخصين على الأقل هذا الأسبوع.', target: 600 },
+        { week: 4, range: 'الأيام ٢٢ – ٢٨', title: 'أسبوع الخبيئة الصالحة والاستغفار', desc: 'إتمام ٦٥٠ ذكراً، وصنع عملٍ صالحٍ سري لا يعلمه إلا الله، مع ختم كل ليلةٍ بالاستغفار قبل النوم.', target: 650 },
+        { week: 5, range: 'الأيام ٢٩ – ٣٥', title: 'أسبوع الانتقال إلى أنوار التحلية', desc: 'إتمام ٧٠٠ ذكر، والانتقال من التخلية إلى التحلية عبر ورد تلاوة يومي متدبّر ومناجاةٍ صادقة.', target: 700 },
+        { week: 6, range: 'الأيام ٣٦ – ٤٢', title: 'أسبوع الأنس بالله وحسن الظن به', desc: 'إتمام ٧٥٠ ذكراً، والإكثار من الصلاة على النبي ﷺ، مع تجربة ركعتين هادئتين في وقت السحر.', target: 750 },
+        { week: 7, range: 'الأيام ٤٣ – ٤٩', title: 'أسبوع حفظ الوقت والارتقاء بالهمة', desc: 'إتمام ٨٠٠ ذكر، وتقليل التشتت على الشاشات، مع تجهيز المصحف ومكان الصلاة لاستقبال رمضان.', target: 800 },
+        { week: 8, range: 'الأيام ٥٠ – ٥٦', title: 'أسبوع تصفية الحقوق وتعظيم الشعائر', desc: 'إتمام ٨٥٠ ذكراً، وتجهيز جدول العبادات الرمضاني المتوازن مع الدراسة، وردّ أي حقٍ أو اعتذارٍ مؤجل.', target: 850 },
+        { week: 9, range: 'الأيام ٥٧ – ٦٠', title: 'أيام الاستقبال الكبرى لشهر القرآن 🌙', desc: 'إتمام ٥٠٠ ذكر في الأيام الأربعة الأخيرة، وعقد النوايا الرمضانية الكبرى لدخول الشهر بقلبٍ سليم.', target: 500 }
+      ];
+
+      const HEART_RANKS = [
+        { stage: 1, name: 'غيمة البداية ☁️', min: 0, color: '#c97a88' },
+        { stage: 2, name: 'نبتة السكينة 🌿', min: 300, color: '#2b8a80' },
+        { stage: 3, name: 'زهرة الذاكرات 🌸', min: 1000, color: '#d4843e' },
+        { stage: 4, name: 'قلبٌ منير ✨', min: 2500, color: '#c6923a' },
+        { stage: 5, name: 'نجمة رمضان 🌙', min: 4500, color: '#1b6b63' }
+      ];
+
+      function defaultState() {
+        return {
+          studentName: '',
+          activeDay: 1,
+          dayCounts: {},
+          dayDeeds: {},
+          weeklyDone: {},
+          soundOn: true,
+          customLogoDataUrl: ''
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return { ...defaultState(), ...JSON.parse(raw) };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      // عناصر DOM
+      const customLogoImg = document.getElementById('customLogoImg');
+      const defaultKazbariSvg = document.getElementById('defaultKazbariSvg');
+      const logoTrigger = document.getElementById('logoTrigger');
+      const logoFileInput = document.getElementById('logoFileInput');
+      const soundBtn = document.getElementById('soundBtn');
+
+      const studentForm = document.getElementById('studentForm');
+      const studentNameField = document.getElementById('studentNameField');
+      const studentWelcomeBar = document.getElementById('studentWelcomeBar');
+      const welcomeHeading = document.getElementById('welcomeHeading');
+      const changeNameBtn = document.getElementById('changeNameBtn');
+
+      const heartOrb = document.getElementById('heartOrb');
+      const heartSvgPath = document.getElementById('heartSvgPath');
+      const rankStageLabel = document.getElementById('rankStageLabel');
+      const rankNameDisplay = document.getElementById('rankNameDisplay');
+      const overallProgressFill = document.getElementById('overallProgressFill');
+      const rankNextHint = document.getElementById('rankNextHint');
+      const totalDhikrNum = document.getElementById('totalDhikrNum');
+      const completedDaysNum = document.getElementById('completedDaysNum');
+      const completedWeeksNum = document.getElementById('completedWeeksNum');
+
+      const openCardModalBtn = document.getElementById('openCardModalBtn');
+      const copyTeacherMsgBtn = document.getElementById('copyTeacherMsgBtn');
+
+      const monthTabs = document.querySelectorAll('.month-tab');
+      const daysScroller = document.getElementById('daysScroller');
+      const dayPhaseBadge = document.getElementById('dayPhaseBadge');
+      const prevDayBtn = document.getElementById('prevDayBtn');
+      const nextDayBtn = document.getElementById('nextDayBtn');
+      const missionTitle = document.getElementById('missionTitle');
+      const heartWhisperText = document.getElementById('heartWhisperText');
+      const dailyTargetBadge = document.getElementById('dailyTargetBadge');
+      const dailyDhikrPhrase = document.getElementById('dailyDhikrPhrase');
+      const dailyCountText = document.getElementById('dailyCountText');
+      const dailyPercentText = document.getElementById('dailyPercentText');
+      const dailyProgressFill = document.getElementById('dailyProgressFill');
+      const tapOneBtn = document.getElementById('tapOneBtn');
+      const stepBtns = document.querySelectorAll('.btn-tasbih-step');
+      const manualCountForm = document.getElementById('manualCountForm');
+      const manualCountInput = document.getElementById('manualCountInput');
+      const dailyDeedText = document.getElementById('dailyDeedText');
+      const toggleDeedBtn = document.getElementById('toggleDeedBtn');
+
+      const weeklyBadgeLabel = document.getElementById('weeklyBadgeLabel');
+      const weeklyRangeLabel = document.getElementById('weeklyRangeLabel');
+      const weeklyTitle = document.getElementById('weeklyTitle');
+      const weeklyDesc = document.getElementById('weeklyDesc');
+      const weeklyProgressLabel = document.getElementById('weeklyProgressLabel');
+      const weeklyPercentLabel = document.getElementById('weeklyPercentLabel');
+      const weeklyProgressFill = document.getElementById('weeklyProgressFill');
+      const toggleWeeklyBtn = document.getElementById('toggleWeeklyBtn');
+
+      const cardModal = document.getElementById('cardModal');
+      const achievementPreviewImg = document.getElementById('achievementPreviewImg');
+      const downloadCardBtn = document.getElementById('downloadCardBtn');
+      const nativeShareCardBtn = document.getElementById('nativeShareCardBtn');
+      const closeCardModalBtn = document.getElementById('closeCardModalBtn');
+
+      const msgModal = document.getElementById('msgModal');
+      const teacherMsgTextarea = document.getElementById('teacherMsgTextarea');
+      const copyFromModalBtn = document.getElementById('copyFromModalBtn');
+      const nativeShareTextBtn = document.getElementById('nativeShareTextBtn');
+      const closeMsgModalBtn = document.getElementById('closeMsgModalBtn');
+
+      const openResetBtn = document.getElementById('openResetBtn');
+      const resetModal = document.getElementById('resetModal');
+      const resetCountsOnlyBtn = document.getElementById('resetCountsOnlyBtn');
+      const resetEverythingBtn = document.getElementById('resetEverythingBtn');
+      const closeResetModalBtn = document.getElementById('closeResetModalBtn');
+
+      const toast = document.getElementById('toast');
+      const toastIcon = document.getElementById('toastIcon');
+      const toastText = document.getElementById('toastText');
+
+      let toastTimeout = null;
+      let audioCtx = null;
+      let latestCardDataUrl = '';
+      let latestCardBlob = null;
+
+      // تهيئة الشعار
+      function initLogo() {
+        if (state.customLogoDataUrl) {
+          customLogoImg.src = state.customLogoDataUrl;
+          customLogoImg.classList.remove('hidden');
+          defaultKazbariSvg.classList.add('hidden');
+          return;
+        }
+        const probe = new Image();
+        probe.onload = () => {
+          customLogoImg.src = 'logo.jpg';
+          customLogoImg.classList.remove('hidden');
+          defaultKazbariSvg.classList.add('hidden');
+        };
+        probe.onerror = () => {
+          customLogoImg.classList.add('hidden');
+          defaultKazbariSvg.classList.remove('hidden');
+        };
+        probe.src = 'logo.jpg';
+      }
+
+      logoTrigger.addEventListener('click', () => logoFileInput.click());
+      logoFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          state.customLogoDataUrl = ev.target.result;
+          saveState();
+          initLogo();
+          showToast('تم تثبيت شعار جامع الكزبري بنجاح ✨', '🕌');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // الصوت اللطيف
+      function playChime(celebrate = false) {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const freqs = celebrate ? [523.25, 659.25, 783.99, 1046.5] : [620];
+          freqs.forEach((f, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + i * 0.08);
+            gain.gain.setValueAtTime(0.001, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.055, now + i * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.24);
+          });
+        } catch (e) {}
+      }
+
+      function showToast(msg, icon = '✨') {
+        toastIcon.textContent = icon;
+        toastText.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toast.classList.remove('show'), 3800);
+      }
+
+      function spawnSpark(x, y, text) {
+        const el = document.createElement('span');
+        el.className = 'floating-spark';
+        el.textContent = text;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 820);
+      }
+
+      // احتفال قصاصات
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const cCtx = confettiCanvas.getContext('2d');
+      let sparks = [];
+      let animId = null;
+
+      function resizeCanvas() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function triggerCelebration() {
+        const palette = ['#1b6b63', '#c6923a', '#e7c27c', '#2b8a80', '#c97a88'];
+        for (let i = 0; i < 45; i++) {
+          sparks.push({
+            x: window.innerWidth * (0.2 + Math.random() * 0.6),
+            y: window.innerHeight * 0.28,
+            vx: (Math.random() - 0.5) * 9,
+            vy: Math.random() * -7 - 2,
+            size: Math.random() * 6 + 4,
+            color: palette[i % palette.length],
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 9,
+            alpha: 1
+          });
+        }
+        if (!animId) stepConfetti();
+      }
+
+      function stepConfetti() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        sparks.forEach((s) => {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.23;
+          s.rot += s.vRot;
+          s.alpha -= 0.016;
+          cCtx.save();
+          cCtx.globalAlpha = Math.max(0, s.alpha);
+          cCtx.translate(s.x, s.y);
+          cCtx.rotate((s.rot * Math.PI) / 180);
+          cCtx.fillStyle = s.color;
+          cCtx.fillRect(-s.size / 2, -s.size / 2, s.size, s.size * 0.65);
+          cCtx.restore();
+        });
+        sparks = sparks.filter((s) => s.alpha > 0);
+        if (sparks.length) {
+          animId = requestAnimationFrame(stepConfetti);
+        } else {
+          cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          animId = null;
+        }
+      }
+
+      // حسابات التقدم
+      function getTotalDhikr() {
+        return Object.values(state.dayCounts).reduce((acc, n) => acc + (Number(n) || 0), 0);
+      }
+
+      function isDayCompleted(dayNum) {
+        const d = DAYS_DATA[dayNum - 1];
+        return (Number(state.dayCounts[dayNum]) || 0) >= d.target;
+      }
+
+      function getCompletedDaysCount() {
+        let c = 0;
+        for (let i = 1; i <= 60; i++) if (isDayCompleted(i)) c++;
+        return c;
+      }
+
+      function getWeekDhikrTotal(weekNum) {
+        const startDay = (weekNum - 1) * 7 + 1;
+        const endDay = Math.min(60, weekNum * 7);
+        let sum = 0;
+        for (let d = startDay; d <= endDay; d++) sum += Number(state.dayCounts[d]) || 0;
+        return sum;
+      }
+
+      function getCompletedWeeksCount() {
+        let c = 0;
+        WEEKS_DATA.forEach((w) => {
+          if (state.weeklyDone[w.week] || getWeekDhikrTotal(w.week) >= w.target) c++;
+        });
+        return c;
+      }
+
+      function getRankInfo(total) {
+        let current = HEART_RANKS[0];
+        let next = null;
+        for (let i = 0; i < HEART_RANKS.length; i++) {
+          if (total >= HEART_RANKS[i].min) {
+            current = HEART_RANKS[i];
+            next = HEART_RANKS[i + 1] || null;
+          }
+        }
+        return { current, next };
+      }
+
+      // -------------------------------------------------------------
+      // 1. بناء رسالة نصية أنيقة للمعلمة + نسخ مضمون على الموبايل
+      // -------------------------------------------------------------
+      function buildTeacherMessage() {
+        const name = state.studentName || 'طالبة في جامع الكزبري';
+        const total = getTotalDhikr();
+        const doneDays = getCompletedDaysCount();
+        const doneWeeks = getCompletedWeeksCount();
+        const rank = getRankInfo(total).current.name;
+        const activeObj = DAYS_DATA[state.activeDay - 1];
+        const todayCount = Number(state.dayCounts[activeObj.day]) || 0;
+        const deedStatus = state.dayDeeds[activeObj.day] ? 'أتممتُها بحمد الله ✓' : 'قيد التنفيذ 🌿';
+
+        return `السلام عليكم ورحمة الله وبركاته معلمتي الغالية 🌷
+هذه بطاقة إنجازي في «رحلة غيمة رحمة نحو رمضان» (جامع الكزبري – القرآن حياة):
+
+🌸 اسم الطالبة: ${name}
+📅 المحطة الحالية: ${activeObj.title}
+📿 ورد اليوم المنجز: ${todayCount} / ${activeObj.target} ذكر
+🌿 مهمة تطهير القلب اليومية: ${deedStatus}
+
+✨ الحصيلة الكلية:
+• مجموع الأذكار: ${total} ذكر
+• الأيام المكتملة: ${doneDays} من 60 يوماً
+• الأسابيع المنجزة: ${doneWeeks} من 9 أسابيع
+💖 مرتبة إشراقة القلب: ${rank}
+
+جزاكِ الله خيراً على تشجيعكِ ودعمكِ المستمر 🤍🌙`;
+      }
+
+      async function reliableCopyText(text) {
+        // 1) المحاولة الحديثة عبر Clipboard API
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (e) {}
+        }
+        // 2) آلية احتياطية مضمونة تعمل على الموبايل والملفات المحلية file://
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      copyTeacherMsgBtn.addEventListener('click', async () => {
+        const msg = buildTeacherMessage();
+        teacherMsgTextarea.value = msg;
+        if (navigator.share) {
+          nativeShareTextBtn.classList.remove('hidden');
+        } else {
+          nativeShareTextBtn.classList.add('hidden');
+        }
+        const copied = await reliableCopyText(msg);
+        if (copied) {
+          playChime(true);
+          showToast('تم نسخ رسالة الإنجاز! الصقيها الآن وأرسليها لمعلمتكِ 📋✨', '✅');
+        }
+        // نفتح النافذة أيضاً لو أحبّت مراجعة الرسالة أو مشاركتها مباشرة على الموبايل
+        if (!copied) {
+          msgModal.classList.add('open');
+        } else {
+          // خيار سريع لعرض الرسالة إن أرادت المشاركة المباشرة
+          msgModal.classList.add('open');
+        }
+      });
+
+      copyFromModalBtn.addEventListener('click', async () => {
+        const ok = await reliableCopyText(teacherMsgTextarea.value);
+        if (ok) {
+          playChime(false);
+          showToast('تم النسخ بنجاح! يمكنكِ لصقها في محادثة معلمتكِ 🌷', '📋');
+        } else {
+          teacherMsgTextarea.focus();
+          teacherMsgTextarea.select();
+          showToast('حدّدي النص واضغطي نسخ من هاتفكِ 📋', '💡');
+        }
+      });
+
+      nativeShareTextBtn.addEventListener('click', async () => {
+        if (!navigator.share) return;
+        try {
+          await navigator.share({
+            title: 'إنجازي في رحلة غيمة رحمة نحو رمضان',
+            text: teacherMsgTextarea.value
+          });
+        } catch (e) {}
+      });
+
+      closeMsgModalBtn.addEventListener('click', () => msgModal.classList.remove('open'));
+      msgModal.addEventListener('click', (e) => { if (e.target === msgModal) msgModal.classList.remove('open'); });
+
+      // -------------------------------------------------------------
+      // 2. توليد بطاقة إنجاز مصورة (PNG) عبر Canvas بجودة عالية للموبايل
+      // -------------------------------------------------------------
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const words = text.split(' ');
+        const lines = [];
+        let line = '';
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line ? line + ' ' + words[i] : words[i];
+          if (ctx.measureText(testLine).width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function drawVectorEmblemOnCanvas(ctx, cx, cy, radius) {
+        ctx.save();
+        // دائرة خلفية
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#c6923a';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius - 9, 0, Math.PI * 2);
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = 'rgba(27, 107, 99, 0.35)';
+        ctx.stroke();
+
+        // قبة بسيطة
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - radius * 0.56);
+        ctx.bezierCurveTo(cx - 10, cy - radius * 0.3, cx - radius * 0.45, cy - radius * 0.2, cx - radius * 0.45, cy + 4);
+        ctx.moveTo(cx, cy - radius * 0.56);
+        ctx.bezierCurveTo(cx + 10, cy - radius * 0.3, cx + radius * 0.45, cy - radius * 0.2, cx + radius * 0.45, cy + 4);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#1b6b63';
+        ctx.stroke();
+
+        // نص القرآن حياة
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#b9832c';
+        ctx.font = '700 28px Amiri, Tajawal, serif';
+        ctx.fillText('القرآن حياة', cx, cy + 16);
+
+        // خط المصحف
+        ctx.beginPath();
+        ctx.moveTo(cx - 42, cy + 26);
+        ctx.lineTo(cx, cy + 44);
+        ctx.lineTo(cx + 42, cy + 26);
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#1b6b63';
+        ctx.stroke();
+
+        // نص جامع الكزبري
+        ctx.fillStyle = '#134e48';
+        ctx.font = '700 22px Amiri, Tajawal, serif';
+        ctx.fillText('جامع الكزبري', cx, cy + 70);
+        ctx.restore();
+      }
+
+      async function generateAchievementCard(allowImageLogo = true) {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (e) {}
+        }
+
+        const canvas = document.createElement('canvas');
+        const W = 900;
+        const H = 1140;
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // خلفية عاجية دافئة متدرجة
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#fcf8ef');
+        bgGrad.addColorStop(0.5, '#fffdf9');
+        bgGrad.addColorStop(1, '#f3f9f7');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // دوائر زخرفية ناعمة في الخلفية
+        ctx.fillStyle = 'rgba(198, 146, 58, 0.08)';
+        ctx.beginPath(); ctx.arc(100, 120, 180, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(27, 107, 99, 0.07)';
+        ctx.beginPath(); ctx.arc(820, 980, 210, 0, Math.PI * 2); ctx.fill();
+
+        // إطار خارجي مزدوج ذهبي وفيروزي
+        drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 36);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#c6923a';
+        ctx.stroke();
+
+        drawRoundedRect(ctx, 42, 42, W - 84, H - 84, 28);
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = 'rgba(27, 107, 99, 0.35)';
+        ctx.stroke();
+
+        // رسم الشعار في الأعلى
+        const logoCx = W / 2;
+        const logoCy = 158;
+        const logoR = 86;
+
+        let drewCustomImage = false;
+        if (allowImageLogo && state.customLogoDataUrl) {
+          try {
+            const img = await new Promise((resolve, reject) => {
+              const i = new Image();
+              i.onload = () => resolve(i);
+              i.onerror = reject;
+              i.src = state.customLogoDataUrl;
+            });
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(logoCx, logoCy, logoR, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff';
+            ctx.fill();
+            ctx.clip();
+            ctx.drawImage(img, logoCx - logoR, logoCy - logoR, logoR * 2, logoR * 2);
+            ctx.restore();
+            ctx.beginPath();
+            ctx.arc(logoCx, logoCy, logoR, 0, Math.PI * 2);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#c6923a';
+            ctx.stroke();
+            drewCustomImage = true;
+          } catch (e) {}
+        }
+
+        if (!drewCustomImage) {
+          drawVectorEmblemOnCanvas(ctx, logoCx, logoCy, logoR);
+        }
+
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+
+        // العنوان الرئيسي
+        ctx.fillStyle = '#94661c';
+        ctx.font = '700 24px Tajawal, sans-serif';
+        ctx.fillText('جامع الكزبري • القرآن حياة', W / 2, 286);
+
+        ctx.fillStyle = '#134e48';
+        ctx.font = '700 44px Amiri, Tajawal, serif';
+        ctx.fillText('بطاقة إنجاز • غيمة رحمة نحو رمضان', W / 2, 346);
+
+        // خط فاصل ذهبي مزخرف
+        ctx.beginPath();
+        ctx.moveTo(220, 374);
+        ctx.lineTo(680, 374);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#e7c27c';
+        ctx.stroke();
+
+        // اسم الطالبة
+        const name = state.studentName || 'طالبة جامع الكزبري';
+        drawRoundedRect(ctx, 130, 400, W - 260, 96, 22);
+        ctx.fillStyle = '#e8f4f2';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(27, 107, 99, 0.25)';
+        ctx.stroke();
+
+        ctx.fillStyle = '#5b6c6a';
+        ctx.font = '700 21px Tajawal, sans-serif';
+        ctx.fillText('الطالبة المتألقة في بستان الذكر', W / 2, 434);
+
+        ctx.fillStyle = '#134e48';
+        ctx.font = '800 36px Tajawal, sans-serif';
+        ctx.fillText(name, W / 2, 478);
+
+        // بطاقات الإحصائيات (3 أعمدة)
+        const total = getTotalDhikr();
+        const doneDays = getCompletedDaysCount();
+        const doneWeeks = getCompletedWeeksCount();
+        const rank = getRankInfo(total).current.name;
+
+        const stats = [
+          { label: 'مجموع الأذكار', value: total.toLocaleString('ar-EG'), accent: '#1b6b63' },
+          { label: 'الأيام المنجزة', value: `${doneDays} / 60`, accent: '#c6923a' },
+          { label: 'الأسابيع المنجزة', value: `${doneWeeks} / 9`, accent: '#9c5261' }
+        ];
+
+        const boxW = 236;
+        const boxH = 132;
+        const gap = 24;
+        const startX = (W - (boxW * 3 + gap * 2)) / 2;
+        const boxY = 528;
+
+        stats.forEach((st, idx) => {
+          const x = startX + idx * (boxW + gap);
+          drawRoundedRect(ctx, x, boxY, boxW, boxH, 20);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(198, 146, 58, 0.35)';
+          ctx.stroke();
+
+          ctx.fillStyle = st.accent;
+          ctx.font = '800 40px Tajawal, sans-serif';
+          ctx.fillText(st.value, x + boxW / 2, boxY + 66);
+
+          ctx.fillStyle = '#5b6c6a';
+          ctx.font = '700 22px Tajawal, sans-serif';
+          ctx.fillText(st.label, x + boxW / 2, boxY + 106);
+        });
+
+        // شريط مرتبة إشراقة القلب
+        drawRoundedRect(ctx, 110, 692, W - 220, 86, 20);
+        const rankGrad = ctx.createLinearGradient(110, 692, W - 110, 778);
+        rankGrad.addColorStop(0, '#1b6b63');
+        rankGrad.addColorStop(1, '#134e48');
+        ctx.fillStyle = rankGrad;
+        ctx.fill();
+
+        ctx.fillStyle = '#f5dfb0';
+        ctx.font = '700 20px Tajawal, sans-serif';
+        ctx.fillText('مرتبة إشراقة القلب الحالية', W / 2, 724);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 30px Tajawal, sans-serif';
+        ctx.fillText(rank, W / 2, 762);
+
+        // صندوق الاقتباس المؤثر
+        drawRoundedRect(ctx, 84, 810, W - 168, 190, 22);
+        ctx.fillStyle = '#fcf5e6';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#e7c27c';
+        ctx.stroke();
+
+        ctx.fillStyle = '#9c5261';
+        ctx.font = '800 22px Tajawal, sans-serif';
+        ctx.fillText('💌 همسة تهيئة القلب', W / 2, 848);
+
+        ctx.fillStyle = '#35272c';
+        ctx.font = '600 24px Tajawal, sans-serif';
+        const quote = '«القلوب كالأرض، تحتاج أن تُحرث وتُسقى قبل الموسم؛ وهذه الخطوات الصادقة هي غيمة رحمة تظلّ قلبكِ حتى تلقَي رمضان بقلبٍ سليم»';
+        const lines = wrapCanvasText(ctx, quote, W - 230);
+        lines.slice(0, 3).forEach((ln, i) => {
+          ctx.fillText(ln, W / 2, 892 + i * 38);
+        });
+
+        // التاريخ والتذييل
+        const todayStr = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+        ctx.fillStyle = '#5b6c6a';
+        ctx.font = '700 20px Tajawal, sans-serif';
+        ctx.fillText(`المحطة الحالية: اليوم ${state.activeDay} من 60  •  ${todayStr}`, W / 2, 1054);
+
+        try {
+          const dataUrl = canvas.toDataURL('image/png');
+          const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+          return { dataUrl, blob };
+        } catch (err) {
+          if (allowImageLogo) return generateAchievementCard(false);
+          throw err;
+        }
+      }
+
+      openCardModalBtn.addEventListener('click', async () => {
+        try {
+          const { dataUrl, blob } = await generateAchievementCard(true);
+          latestCardDataUrl = dataUrl;
+          latestCardBlob = blob;
+          achievementPreviewImg.src = dataUrl;
+
+          // التحقق من دعم مشاركة الملفات مباشرة على الموبايل (واتساب/تيليغرام)
+          let canShareFile = false;
+          if (navigator.canShare && blob) {
+            try {
+              const testFile = new File([blob], 'achievement-card.png', { type: 'image/png' });
+              canShareFile = navigator.canShare({ files: [testFile] });
+            } catch (e) {}
+          }
+          nativeShareCardBtn.classList.toggle('hidden', !canShareFile);
+          cardModal.classList.add('open');
+          playChime(true);
+        } catch (e) {
+          showToast('تعذّر تجهيز البطاقة، جرّبي زر نسخ الرسالة النصية للمعلمة 📋', '⚠️');
+        }
+      });
+
+      downloadCardBtn.addEventListener('click', () => {
+        if (!latestCardDataUrl) return;
+        const safeName = (state.studentName || 'طالبة').replace(/[^\u0600-\u06FFa-zA-Z0-9_-]/g, '_');
+        const link = document.createElement('a');
+        link.href = latestCardDataUrl;
+        link.download = `بطاقة-إنجاز-${safeName}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('بدأ تحميل بطاقة الإنجاز! يمكنكِ إرسالها لمعلمتكِ الآن 🌟', '⬇️');
+      });
+
+      nativeShareCardBtn.addEventListener('click', async () => {
+        if (!latestCardBlob || !navigator.share) return;
+        try {
+          const file = new File([latestCardBlob], 'kazbari-achievement.png', { type: 'image/png' });
+          await navigator.share({
+            title: 'بطاقة إنجازي في غيمة رحمة نحو رمضان',
+            text: `بطاقة إنجاز الطالبة ${state.studentName || ''} في جامع الكزبري 🌙`,
+            files: [file]
+          });
+        } catch (e) {}
+      });
+
+      closeCardModalBtn.addEventListener('click', () => cardModal.classList.remove('open'));
+      cardModal.addEventListener('click', (e) => { if (e.target === cardModal) cardModal.classList.remove('open'); });
+
+      // -------------------------------------------------------------
+      // تحديث واجهة التطبيق
+      // -------------------------------------------------------------
+      function renderStudentBar() {
+        if (state.studentName) {
+          studentForm.classList.add('hidden');
+          studentWelcomeBar.classList.remove('hidden');
+          welcomeHeading.textContent = `أهلاً بكِ يا ${state.studentName} في بستان الذكر 🌙`;
+        } else {
+          studentWelcomeBar.classList.add('hidden');
+          studentForm.classList.remove('hidden');
+          studentNameField.value = '';
+        }
+      }
+
+      function renderHeartDashboard(animateOrb = false) {
+        const total = getTotalDhikr();
+        const doneDays = getCompletedDaysCount();
+        const doneWeeks = getCompletedWeeksCount();
+        const { current, next } = getRankInfo(total);
+
+        totalDhikrNum.textContent = total.toLocaleString('ar-EG');
+        completedDaysNum.textContent = `${doneDays} / 60`;
+        completedWeeksNum.textContent = `${doneWeeks} / 9`;
+
+        rankStageLabel.textContent = `المرحلة ${current.stage} من ٥`;
+        rankNameDisplay.textContent = current.name;
+        heartSvgPath.setAttribute('fill', current.color);
+
+        if (animateOrb) {
+          heartOrb.classList.remove('pulse');
+          void heartOrb.offsetWidth;
+          heartOrb.classList.add('pulse');
+        }
+
+        let pct = 100;
+        if (next) {
+          const span = next.min - current.min;
+          pct = Math.min(100, Math.max(0, Math.round(((total - current.min) / span) * 100)));
+          rankNextHint.textContent = `متبقي ${(next.min - total).toLocaleString('ar-EG')} ذكر للارتقاء إلى «${next.name}»`;
+        } else {
+          rankNextHint.textContent = 'ما شاء الله! بلغ قلبكِ أسمى مراتب الإشراق استعداداً لرمضان 🌙';
+        }
+        overallProgressFill.style.width = `${pct}%`;
+      }
+
+      function renderDaysScroller() {
+        const activeObj = DAYS_DATA[state.activeDay - 1];
+        const selectedMonth = activeObj.month;
+
+        monthTabs.forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.month) === selectedMonth);
+        });
+
+        daysScroller.innerHTML = '';
+        const start = selectedMonth === 1 ? 1 : 31;
+        const end = selectedMonth === 1 ? 30 : 60;
+
+        for (let d = start; d <= end; d++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'day-pill';
+          if (d === state.activeDay) btn.classList.add('active');
+          if (isDayCompleted(d)) btn.classList.add('completed');
+          btn.innerHTML = `<span class="d-word">يوم</span><span class="d-num">${d}</span>`;
+          btn.addEventListener('click', () => {
+            state.activeDay = d;
+            saveState();
+            renderAll();
+          });
+          daysScroller.appendChild(btn);
+        }
+
+        const activeBtn = daysScroller.querySelector('.day-pill.active');
+        if (activeBtn) {
+          activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
+
+      function renderActiveDayAndWeek() {
+        const dayObj = DAYS_DATA[state.activeDay - 1];
+        const currentCount = Number(state.dayCounts[dayObj.day]) || 0;
+        const pct = Math.min(100, Math.round((currentCount / dayObj.target) * 100));
+        const monthLabel = dayObj.month === 1 ? 'الشهر الأول (التخلية)' : 'الشهر الثاني (التحلية)';
+
+        dayPhaseBadge.textContent = `${monthLabel} • الأسبوع ${dayObj.week} • اليوم ${dayObj.day}`;
+        prevDayBtn.disabled = dayObj.day <= 1;
+        nextDayBtn.disabled = dayObj.day >= 60;
+
+        missionTitle.textContent = dayObj.title;
+        heartWhisperText.textContent = dayObj.whisper;
+        dailyTargetBadge.textContent = `ورد اليوم المستهدف: ${dayObj.target} مرة`;
+        dailyDhikrPhrase.textContent = dayObj.dhikrPhrase;
+
+        dailyCountText.textContent = `المُنجز اليوم: ${currentCount.toLocaleString('ar-EG')} / ${dayObj.target}`;
+        dailyPercentText.textContent = `${pct}%`;
+        dailyProgressFill.style.width = `${pct}%`;
+
+        dailyDeedText.textContent = dayObj.deed;
+        const deedDone = Boolean(state.dayDeeds[dayObj.day]);
+        toggleDeedBtn.classList.toggle('done', deedDone);
+        toggleDeedBtn.textContent = deedDone ? 'أتممتُ المهمة بنجاح ✓' : 'أتممتُ المهمة 🤍';
+
+        const weekObj = WEEKS_DATA[dayObj.week - 1];
+        const weekSum = getWeekDhikrTotal(weekObj.week);
+        const weekPct = Math.min(100, Math.round((weekSum / weekObj.target) * 100));
+        const isWeekComplete = Boolean(state.weeklyDone[weekObj.week]) || weekSum >= weekObj.target;
+
+        weeklyBadgeLabel.textContent = `🌟 مهمة الأسبوع ${weekObj.week}`;
+        weeklyRangeLabel.textContent = weekObj.range;
+        weeklyTitle.textContent = weekObj.title;
+        weeklyDesc.textContent = weekObj.desc;
+        weeklyProgressLabel.textContent = `حصيلة الأسبوع: ${weekSum.toLocaleString('ar-EG')} / ${weekObj.target} ذكر`;
+        weeklyPercentLabel.textContent = `${weekPct}%`;
+        weeklyProgressFill.style.width = `${weekPct}%`;
+
+        toggleWeeklyBtn.classList.toggle('done', isWeekComplete);
+        toggleWeeklyBtn.textContent = isWeekComplete ? 'مهمة الأسبوع مكتملة 🏅' : 'تأكيد إنجاز الأسبوع 🏅';
+      }
+
+      function addDhikrAmount(amount, sourceBtn = null) {
+        const cleanAmount = Math.floor(Number(amount));
+        if (!Number.isFinite(cleanAmount) || cleanAmount <= 0) return;
+
+        const dayNum = state.activeDay;
+        const dayObj = DAYS_DATA[dayNum - 1];
+        const prevDayCount = Number(state.dayCounts[dayNum]) || 0;
+        const prevRank = getRankInfo(getTotalDhikr()).current.stage;
+
+        state.dayCounts[dayNum] = prevDayCount + cleanAmount;
+        const newDayCount = state.dayCounts[dayNum];
+        const newRank = getRankInfo(getTotalDhikr()).current;
+
+        if (getWeekDhikrTotal(dayObj.week) >= WEEKS_DATA[dayObj.week - 1].target) {
+          state.weeklyDone[dayObj.week] = true;
+        }
+
+        saveState();
+        renderAll(newRank.stage > prevRank);
+
+        if (sourceBtn) {
+          const r = sourceBtn.getBoundingClientRect();
+          spawnSpark(r.left + r.width / 2, r.top, `+${cleanAmount} ✨`);
+        }
+
+        const nameSuffix = state.studentName ? ` يا ${state.studentName}` : '';
+
+        if (newRank.stage > prevRank) {
+          playChime(true);
+          triggerCelebration();
+          showToast(`أشرق قلبكِ${nameSuffix}! ارتقيتِ إلى مرتبة «${newRank.name}»`, '🌙');
+        } else if (prevDayCount < dayObj.target && newDayCount >= dayObj.target) {
+          playChime(true);
+          triggerCelebration();
+          showToast(`مبارك${nameSuffix}! أتممتِ ورد اليوم ${dayNum} كاملاً، سقى الله قلبكِ بالسكينة ✨`, '🎉');
+        } else {
+          playChime(false);
+          if (cleanAmount >= 30) {
+            showToast(`تقبّل الله طاعتكِ${nameSuffix}! أُضيفت ${cleanAmount} تسبيحة لرصيدكِ 🌿`, '✨');
+          }
+        }
+      }
+
+      // ربط الأحداث
+      studentForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = studentNameField.value.trim();
+        if (!val) return;
+        state.studentName = val;
+        saveState();
+        renderStudentBar();
+        playChime(true);
+        showToast(`حيّاكِ الله يا ${val} في رحلة غيمة رحمة نحو رمضان 🌙`, '🕌');
+      });
+
+      changeNameBtn.addEventListener('click', () => {
+        studentWelcomeBar.classList.add('hidden');
+        studentForm.classList.remove('hidden');
+        studentNameField.value = state.studentName;
+        studentNameField.focus();
+      });
+
+      monthTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const m = Number(tab.dataset.month);
+          if (m === 1 && state.activeDay > 30) state.activeDay = 1;
+          if (m === 2 && state.activeDay <= 30) state.activeDay = 31;
+          saveState();
+          renderAll();
+        });
+      });
+
+      prevDayBtn.addEventListener('click', () => {
+        if (state.activeDay > 1) { state.activeDay--; saveState(); renderAll(); }
+      });
+
+      nextDayBtn.addEventListener('click', () => {
+        if (state.activeDay < 60) { state.activeDay++; saveState(); renderAll(); }
+      });
+
+      tapOneBtn.addEventListener('click', () => addDhikrAmount(1, tapOneBtn));
+      stepBtns.forEach((btn) => {
+        btn.addEventListener('click', () => addDhikrAmount(Number(btn.dataset.add), btn));
+      });
+
+      manualCountForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = Number(manualCountInput.value);
+        if (val > 0) {
+          addDhikrAmount(val, manualCountForm);
+          manualCountInput.value = '';
+        }
+      });
+
+      toggleDeedBtn.addEventListener('click', () => {
+        const d = state.activeDay;
+        state.dayDeeds[d] = !state.dayDeeds[d];
+        saveState();
+        renderActiveDayAndWeek();
+        if (state.dayDeeds[d]) {
+          playChime(true);
+          showToast('كتب الله أجركِ وأنبت بهذه الخطوة نوراً في قلبكِ 🤍', '🌿');
+        }
+      });
+
+      toggleWeeklyBtn.addEventListener('click', () => {
+        const w = DAYS_DATA[state.activeDay - 1].week;
+        state.weeklyDone[w] = !state.weeklyDone[w];
+        saveState();
+        renderAll(state.weeklyDone[w]);
+        if (state.weeklyDone[w]) {
+          playChime(true);
+          triggerCelebration();
+          showToast(`مبارك إنجاز الأسبوع ${w}! خطوة عظيمة نحو قلبٍ سليم 🏅`, '🎉');
+        }
+      });
+
+      soundBtn.addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        saveState();
+        soundBtn.textContent = state.soundOn ? '🔔 الصوت مفعل' : '🔕 صامت';
+      });
+
+      // نافذة التصفير
+      openResetBtn.addEventListener('click', () => resetModal.classList.add('open'));
+      closeResetModalBtn.addEventListener('click', () => resetModal.classList.remove('open'));
+      resetModal.addEventListener('click', (e) => { if (e.target === resetModal) resetModal.classList.remove('open'); });
+
+      resetCountsOnlyBtn.addEventListener('click', () => {
+        const keepName = state.studentName;
+        const keepLogo = state.customLogoDataUrl;
+        const keepSound = state.soundOn;
+        state = defaultState();
+        state.studentName = keepName;
+        state.customLogoDataUrl = keepLogo;
+        state.soundOn = keepSound;
+        saveState();
+        renderAll(true);
+        resetModal.classList.remove('open');
+        showToast('تم تصفير العدادات بنجاح، بداية مباركة جديدة 🌿', '🔄');
+      });
+
+      resetEverythingBtn.addEventListener('click', () => {
+        state = defaultState();
+        saveState();
+        initLogo();
+        renderAll(true);
+        resetModal.classList.remove('open');
+        showToast('تمت إعادة ضبط التطبيق بالكامل ✨', '🔄');
+      });
+
+      function renderAll(animateOrb = false) {
+        soundBtn.textContent = state.soundOn ? '🔔 الصوت مفعل' : '🔕 صامت';
+        renderStudentBar();
+        renderHeartDashboard(animateOrb);
+        renderDaysScroller();
+        renderActiveDayAndWeek();
+      }
+
+      initLogo();
+      renderAll(false);
+    })();
+  </script>
+</body>
+</html>
